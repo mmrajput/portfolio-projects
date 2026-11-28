@@ -313,6 +313,7 @@
     }
     .status.live    { color: var(--live-ink); background: var(--live-bg); border-color: var(--live-bd); }
     .status.planned { color: var(--plan-ink); background: var(--plan-bg); border-color: var(--plan-bd); }
+    .status.onhold  { color: var(--plan-ink); background: var(--plan-bg); border-color: var(--plan-bd); }
     .status.wip     { color: var(--wip-ink);  background: var(--wip-bg);  border-color: var(--wip-bd); }
 
     .card-title {
@@ -554,7 +555,7 @@
         <div class="story-dot planned" aria-hidden="true"></div>
         <div class="story-label">Project 02</div>
         <div class="story-title">On-prem Production</div>
-        <div class="story-date">May 2026 (Planned)</div>
+        <div class="story-date">May 2026 · On hold</div>
       </div>
       <div class="story-arrow" aria-hidden="true">&#8592;</div>
       <div class="story-step">
@@ -669,8 +670,8 @@
           <div class="card-info">
             <div class="card-meta-row">
               <span class="card-num">PROJECT 02</span>
-              <span class="status planned">Planned</span>
-              <span class="card-num">May 2026 – present</span>
+              <span class="status onhold">On hold</span>
+              <span class="card-num">May 2026 · Architecture complete</span>
             </div>
             <div class="card-title">Kubernetes Platform Engineering – Production</div>
             <div class="card-outcome">Infrastructure-agnostic platform serving 5 deployment models across 9 layers</div>
@@ -740,6 +741,7 @@
               <span class="layer-tools">vCluster IDP · Mission Critical (IEC 62443) · Large Microservices · KubeEdge · KubeVirt</span>
             </div>
           </div>
+          <p style="margin-top:16px;font-size:13px;color:var(--ink3);font-family:'IBM Plex Mono',monospace;">On hold — additional hardware required to deploy and test the full multi-node architecture.</p>
           <a href="./projects/k8s-platform-production/" class="card-page-link" target="_blank" rel="noopener noreferrer">View full project page &#8594;</a>
         </div>
 
