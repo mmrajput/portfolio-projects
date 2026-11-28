@@ -239,32 +239,6 @@
     .story-date   { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); }
     .story-arrow  { font-size: 18px; color: var(--border2); padding: 0 4px; margin-top: 20px; flex-shrink: 0; }
 
-    /* ── filter chips ── */
-    .filter-section { margin-bottom: 24px; }
-    .filter-label {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink3);
-      margin-bottom: 8px;
-    }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: var(--ink3);
-      border: 1px solid var(--border);
-      background: var(--bg2);
-      padding: 4px 12px;
-      border-radius: 20px;
-      cursor: pointer;
-      transition: color 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .chip:hover { border-color: var(--accent); color: var(--accent-text); }
-    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ── project cards ── */
     .project-list { display: flex; flex-direction: column; gap: 12px; }
@@ -566,20 +540,6 @@
       </div>
     </div>
 
-    <!-- Skill filter -->
-    <div class="filter-section">
-      <div class="filter-label">Filter by skill</div>
-      <div class="filter-chips" role="group" aria-label="Skill filter">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="kubernetes">Kubernetes</button>
-        <button class="chip" data-filter="azure">Azure</button>
-        <button class="chip" data-filter="gitops">GitOps</button>
-        <button class="chip" data-filter="security">Security</button>
-        <button class="chip" data-filter="observability">Observability</button>
-        <button class="chip" data-filter="data">Data</button>
-        <button class="chip" data-filter="compliance">Compliance</button>
-      </div>
-    </div>
 
     <!-- Project cards -->
     <div class="project-list">
@@ -886,18 +846,6 @@
     });
   });
 
-  // ── skill filter ──
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      const f = chip.dataset.filter;
-      document.querySelectorAll('.project-card').forEach(card => {
-        const match = f === 'all' || card.dataset.skills.split(' ').includes(f);
-        card.classList.toggle('dimmed', !match);
-      });
-    });
-  });
 
   // ── card expand / collapse ──
   function toggleCard(card) {
