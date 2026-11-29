@@ -5,19 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kubernetes Platform Production </title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a1628;--surface:#112240;--surface2:#0d1b33;--border:#1e3a5f;
-  --text:#cdd6f4;--muted:#7a9cc0;--dim:#2a4a6e;
+  --bg:#0d0d0d;--surface:#1a1a1a;--surface2:#141414;--border:#2a2a2a;
+  --text:#ffffff;--muted:#888888;--dim:#3a3a3a;--dot:rgba(255,255,255,0.07);
   --virt:#7eb8f7;--gitops:#7de8a0;--obs:#ffd080;--sec:#ff7096;
   --stor:#5ee8d8;--id:#c59dff;--ha:#5ed8f0;--idp:#7de8a0;--idp-alt:#7de8a0;
   --ci:#ffb067;--infra:#7eb8f7;--app:#5ed8f0;
 }
+[data-theme="light"]{
+  --bg:#f5f5f2;--surface:#ffffff;--surface2:#ebebeb;--border:#e0e0de;
+  --text:#0d0d0d;--muted:#888888;--dim:#d0d0cc;--dot:rgba(0,0,0,0.06);
+}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;min-height:100vh;overflow-x:hidden}
-body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(126,184,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(126,184,247,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,var(--dot) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
 body::after{content:'';position:fixed;width:700px;height:700px;top:-250px;left:50%;transform:translateX(-50%);background:radial-gradient(circle,rgba(126,184,247,.07) 0%,transparent 70%);pointer-events:none;z-index:0}
 .page{position:relative;z-index:1;max-width:1140px;margin:0 auto;padding:48px 24px 80px;perspective:1200px}
 
@@ -25,7 +29,7 @@ body::after{content:'';position:fixed;width:700px;height:700px;top:-250px;left:5
 header{text-align:center;margin-bottom:24px;animation:fadeDown .8s ease both}
 .header-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface);padding:5px 14px;font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:16px;cursor:pointer;text-decoration:none}
 .header-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gitops);animation:pulse 2s ease infinite;flex-shrink:0}
-h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(135deg,#e8f0ff 30%,var(--virt) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
+h1{font-family:'Inter Tight',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(135deg,#ffffff 30%,var(--virt) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px}
 .subtitle{font-family:'Share Tech Mono',monospace;font-size:12px;letter-spacing:.22em;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
 .tagline{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--idp);border:1px solid rgba(125,232,160,.3);background:rgba(125,232,160,.05);padding:5px 16px;display:inline-block;margin-bottom:16px}
 .hw-bar{display:inline-flex;gap:0;border:1px solid var(--border);overflow:hidden;flex-wrap:wrap}
@@ -40,7 +44,7 @@ h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:
 .bt-phase:last-child{border-right:none}
 .bt-phase:hover{transform:translateY(-2px)}
 .bt-num{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em;margin-bottom:4px}
-.bt-title{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.bt-title{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .bt-desc{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);line-height:1.6;letter-spacing:.02em}
 .bt-click{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--muted);opacity:.45;margin-top:8px;letter-spacing:.08em;text-transform:uppercase}
 .bt-phase.imperative{background:rgba(126,184,247,.03)}
@@ -61,7 +65,7 @@ h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:
 .plane-header{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;border-bottom:1px solid var(--border)}
 .plane-title-group{display:flex;align-items:center;gap:12px}
 .plane-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
-.plane-name{font-family:'Rajdhani',sans-serif;font-size:16px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.plane-name{font-family:'Inter Tight',sans-serif;font-size:16px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .plane-desc{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:.08em}
 .plane-body{padding:20px}
 .plane-cp{border-color: rgba(126,184,247,.45);background: rgba(126,184,247,.04);animation-delay:.05s}
@@ -81,7 +85,7 @@ h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:
 .layer.open .layer-header{border-bottom-color:var(--border)}
 .layer-title-group{display:flex;align-items:center;gap:10px}
 .layer-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.layer-name{font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.layer-name{font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
 .layer-toggle{font-family:'Share Tech Mono',monospace;font-size:18px;color:var(--gitops);transition:transform .3s, color .2s;line-height:1;opacity:.85}
 .layer.collapsed .layer-toggle{transform:rotate(-90deg)}
 .layer-body{padding:14px 16px 16px;overflow:hidden}
@@ -100,7 +104,7 @@ h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:
 .card{border:1px solid var(--border);background:var(--surface);padding:11px 13px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden;transform-style:preserve-3d}
 .card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;opacity:.8}
 .card:hover{transform:translateY(-2px) translateZ(8px)}
-.card-name{font-family:'Rajdhani',sans-serif;font-size:14px;font-weight:700;letter-spacing:.05em;margin-bottom:4px}
+.card-name{font-family:'Inter Tight',sans-serif;font-size:14px;font-weight:700;letter-spacing:.05em;margin-bottom:4px}
 .card-desc{font-size:11px;color:var(--muted);line-height:1.55}
 .card-tag{display:inline-block;margin-top:6px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border:1px solid;font-family:'Share Tech Mono',monospace;opacity:.75}
 .card-new{position:absolute;top:6px;right:6px;font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:.08em;padding:1px 5px;background:rgba(125,232,160,.15);border:1px solid rgba(125,232,160,.4);color:var(--idp);text-transform:uppercase}
@@ -135,7 +139,7 @@ h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:
 .model-card{border:1px solid var(--border);background:var(--surface);padding:14px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative}
 .model-card:hover{transform:translateY(-3px)}
 .model-num{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:6px}
-.model-title{font-family:'Rajdhani',sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.model-title{font-family:'Inter Tight',sans-serif;font-size:15px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
 .model-subtitle{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:8px;letter-spacing:.04em;line-height:1.5}
 .model-tags{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
 .model-tag{font-family:'Share Tech Mono',monospace;font-size:10px;padding:2px 6px;border:1px solid;text-transform:uppercase;letter-spacing:.06em;width:fit-content}
@@ -165,7 +169,7 @@ h1{font-family:'Rajdhani',sans-serif;font-size:clamp(24px,4vw,44px);font-weight:
 .modal-close{position:absolute;top:14px;right:14px;background:none;border:1px solid var(--border);color:var(--muted);width:28px;height:28px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;font-family:'Share Tech Mono',monospace;transition:all .2s}
 .modal-close:hover{border-color:var(--sec);color:var(--sec)}
 .mlt{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
-.mti{font-family:'Rajdhani',sans-serif;font-size:26px;font-weight:700;letter-spacing:.05em;margin-bottom:16px;line-height:1.1}
+.mti{font-family:'Inter Tight',sans-serif;font-size:26px;font-weight:700;letter-spacing:.05em;margin-bottom:16px;line-height:1.1}
 .ms{margin-bottom:16px}
 .mst{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid var(--border)}
 .mt{font-size:14px;line-height:1.75;color:var(--muted)}
@@ -191,8 +195,9 @@ footer a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
-<nav style="position:sticky;top:0;z-index:9999;background:#0a1628;border-bottom:1px solid #1e3a5f;padding:8px 20px;">
-  <a href="../../" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#ff5a1f;text-decoration:none;letter-spacing:0.04em;">&#8592; Portfolio</a>
+<nav style="position:sticky;top:0;z-index:9999;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="../../" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#ff5a1f;text-decoration:none;letter-spacing:0.04em;">&#8592; Portfolio</a>
+  <button id="themeToggle" aria-label="Switch to light mode" onclick="toggleTheme()" style="background:none;border:1px solid var(--border);border-radius:2px;padding:5px 9px;cursor:pointer;font-size:14px;color:var(--muted);line-height:1;">☀</button>
 </nav>
 
 <div class="page">
@@ -536,7 +541,7 @@ footer a:hover{text-decoration:underline}
     <!-- Layer 9 header -->
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
       <div style="width:7px;height:7px;border-radius:50%;background:var(--obs);flex-shrink:0"></div>
-      <span style="font-family:'Rajdhani',sans-serif;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--obs)">Layer 9 · Deployment Models</span>
+      <span style="font-family:'Inter Tight',sans-serif;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--obs)">Layer 9 · Deployment Models</span>
       <span style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--muted);border:1px solid var(--border);padding:2px 7px;text-transform:uppercase;margin-left:auto">CAPI provisions · ArgoCD deploys · Vault delivers · Keycloak SSO · Headscale connects · all five models</span>
     </div>
 
@@ -1037,6 +1042,11 @@ const M={
   i:"Git path: <code>vms/workloads/WORKLOAD.yaml</code> (VirtualMachine CRD). Dedicated node pool: <code>workload-type=kubevirt:NoSchedule</code> taint + label. KVM required: nested virt must be tested if worker nodes are VMs — bare-metal preferred. Forklift import: MTV (Migration Toolkit for Virtualization) migrates from VMware vSphere, oVirt, OVA, OpenStack. Multus on kubevirt pool: <code>NetworkAttachmentDefinition</code> CRD for secondary NICs. Ceph RBD PVC for VM disk — supports live migration.",
   g:["Git path: vms/workloads/*.yaml","VirtualMachine CRD (KubeVirt)","Forklift (VMware/oVirt/OVA import)","Multus CNI (multi-NIC for VMs)","workload-type=kubevirt node taint"]}
 };
+</script>
+<script>
+(function(){var h=document.documentElement,s=localStorage.getItem('theme')||'dark';h.dataset.theme=s;})();
+function toggleTheme(){var h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;localStorage.setItem('theme',n);var t=document.getElementById('themeToggle');if(t){t.textContent=n==='dark'?'☀':'☾';t.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');}}
+document.addEventListener('DOMContentLoaded',function(){var h=document.documentElement,t=document.getElementById('themeToggle');if(t){t.textContent=h.dataset.theme==='dark'?'☀':'☾';t.setAttribute('aria-label',h.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode');}});
 </script>
 </body>
 </html>

@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kubernetes Platform Foundation</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap');
 
 :root {
-  --bg: #0a1628;
-  --surface: #112240;
-  --surface2: #0d1b33;
-  --border: #1e3a5f;
-  --text: #cdd6f4;
-  --muted: #7a9cc0;
-  --dim: #2a4a6e;
+  --bg: #0d0d0d;
+  --surface: #1a1a1a;
+  --surface2: #141414;
+  --border: #2a2a2a;
+  --text: #ffffff;
+  --muted: #888888;
+  --dim: #3a3a3a;
+  --dot: rgba(255,255,255,0.07);
 
   --virt: #7eb8f7;
   --gitops: #7de8a0;
@@ -37,6 +38,17 @@
   --future-bg: rgba(160,170,255,0.05);
 }
 
+[data-theme="light"] {
+  --bg: #f5f5f2;
+  --surface: #ffffff;
+  --surface2: #ebebeb;
+  --border: #e0e0de;
+  --text: #0d0d0d;
+  --muted: #888888;
+  --dim: #d0d0cc;
+  --dot: rgba(0,0,0,0.06);
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
@@ -44,7 +56,7 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: 'Exo 2', sans-serif;
+  font-family: 'Inter', sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -54,10 +66,8 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(126,184,247,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(126,184,247,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 24px 24px;
   pointer-events: none;
   z-index: 0;
 }
@@ -116,12 +126,12 @@ header {
 }
 
 h1 {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
   font-size: clamp(24px, 4vw, 42px);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-weight: 800;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  background: linear-gradient(135deg, #e8f0ff 30%, var(--virt) 100%);
+  background: linear-gradient(135deg, #ffffff 30%, var(--virt) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -208,7 +218,7 @@ h1 {
 }
 
 .layer-name {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -288,7 +298,7 @@ h1 {
 }
 
 .card-name {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -299,7 +309,7 @@ h1 {
   font-size: 12px;
   color: var(--muted);
   line-height: 1.6;
-  font-family: 'Exo 2', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 400;
 }
 
@@ -422,7 +432,7 @@ h1 {
 }
 
 .pipe-label {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
   font-size: 13px;
   font-weight: 700;
   color: var(--cicd);
@@ -546,7 +556,7 @@ h1 {
 }
 
 .modal-title {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
   font-size: 28px;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -637,7 +647,7 @@ h1 {
 .pt-phase:hover { border-color: rgba(255,255,255,0.15); background: rgba(255,255,255,0.04); }
 
 .pt-num {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Inter Tight', sans-serif;
   font-size: 16px;
   font-weight: 700;
   display: block;
@@ -700,8 +710,9 @@ footer a:hover { text-decoration: underline; }
 </head>
 <body>
 
-<nav style="position:sticky;top:0;z-index:9999;background:#0a1628;border-bottom:1px solid #1e3a5f;padding:8px 20px;">
-  <a href="../../" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#ff5a1f;text-decoration:none;letter-spacing:0.04em;">&#8592; Portfolio</a>
+<nav style="position:sticky;top:0;z-index:9999;background:var(--bg);border-bottom:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;justify-content:space-between;">
+  <a href="../../" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:#ff5a1f;text-decoration:none;letter-spacing:0.04em;">&#8592; Portfolio</a>
+  <button id="themeToggle" aria-label="Switch to light mode" onclick="toggleTheme()" style="background:none;border:1px solid var(--border);border-radius:2px;padding:5px 9px;cursor:pointer;font-size:14px;color:var(--muted);line-height:1;">☀</button>
 </nav>
 
 <div class="page">
@@ -1582,6 +1593,11 @@ function closeModal() {
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+<script>
+(function(){var h=document.documentElement,s=localStorage.getItem('theme')||'dark';h.dataset.theme=s;})();
+function toggleTheme(){var h=document.documentElement,n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;localStorage.setItem('theme',n);var t=document.getElementById('themeToggle');if(t){t.textContent=n==='dark'?'☀':'☾';t.setAttribute('aria-label',n==='dark'?'Switch to light mode':'Switch to dark mode');}}
+document.addEventListener('DOMContentLoaded',function(){var h=document.documentElement,t=document.getElementById('themeToggle');if(t){t.textContent=h.dataset.theme==='dark'?'☀':'☾';t.setAttribute('aria-label',h.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode');}});
 </script>
 </body>
 </html>
