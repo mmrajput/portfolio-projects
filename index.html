@@ -1,111 +1,68 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahmood Mubarak Rajput — Platform Engineering</title>
+  <title>Mahmood Mubarak Rajput — DevOps Engineer</title>
 
   <!-- Open Graph -->
   <meta property="og:type"         content="website">
   <meta property="og:url"          content="https://mmrajput.github.io/project-portfolio/">
-  <meta property="og:title"        content="Mahmood Mubarak Rajput — Platform Engineering">
+  <meta property="og:title"        content="Mahmood Mubarak Rajput — DevOps Engineer">
   <meta property="og:description"  content="Platform engineer building production-grade Kubernetes platforms on-prem and on Azure. Based in Altdorf, Baden-Württemberg, DE.">
   <meta property="og:image"        content="https://mmrajput.github.io/project-portfolio/preview.png">
   <meta name="twitter:card"        content="summary_large_image">
-  <meta name="twitter:title"       content="Mahmood Mubarak Rajput — Platform Engineering">
+  <meta name="twitter:title"       content="Mahmood Mubarak Rajput — DevOps Engineer">
   <meta name="twitter:description" content="Platform engineer building production-grade Kubernetes platforms on-prem and on Azure.">
   <meta name="twitter:image"       content="https://mmrajput.github.io/project-portfolio/preview.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
 
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:          #ffffff;
-      --bg2:         #f7f7f5;
-      --bg3:         #eeeeec;
-      --ink:         #141414;
-      --ink2:        #3d3d3d;
-      --ink3:        #6b6b6b;
+      --bg:          #0a1628;
+      --bg2:         #112240;
+      --bg3:         #0d1b33;
+      --ink:         #cdd6f4;
+      --ink2:        #b0c4de;
+      --ink3:        #7a9cc0;
       --accent:      #ff5a1f;
-      --accent-text: #c2410c;
-      --border:      #d4d4d4;
-      --border2:     #b4b4b4;
-      --grid:        rgba(0,0,0,0.045);
-      --live-ink:    #15803d;
-      --live-bg:     #f0fdf4;
-      --live-bd:     #bbf7d0;
-      --plan-ink:    #6b6b6b;
-      --plan-bg:     #f7f7f5;
-      --plan-bd:     #d4d4d4;
-      --wip-ink:     #c2410c;
-      --wip-bg:      #fff7ed;
-      --wip-bd:      #fed7aa;
-      --radius:      6px;
-    }
-
-    [data-theme="dark"] {
-      --bg:          #121212;
-      --bg2:         #1c1c1c;
-      --bg3:         #262626;
-      --ink:         #f0f0f0;
-      --ink2:        #c8c8c8;
-      --ink3:        #909090;
-      --accent:      #ff5a1f;
-      --accent-text: #ff7a4a;
-      --border:      #2e2e2e;
-      --border2:     #404040;
-      --grid:        rgba(255,255,255,0.03);
-      --live-ink:    #4ade80;
-      --live-bg:     #052e16;
-      --live-bd:     #14532d;
-      --plan-ink:    #909090;
-      --plan-bg:     #1c1c1c;
-      --plan-bd:     #2e2e2e;
-      --wip-ink:     #ff7a4a;
-      --wip-bg:      #1a0a04;
-      --wip-bd:      #431407;
+      --accent-text: #ffb067;
+      --border:      #1e3a5f;
+      --border2:     #2a4a6e;
+      --grid:        rgba(126,184,247,0.04);
+      --live-ink:    #7de8a0;
+      --live-bg:     rgba(125,232,160,0.07);
+      --live-bd:     rgba(125,232,160,0.3);
+      --plan-ink:    #7a9cc0;
+      --plan-bg:     rgba(126,184,247,0.03);
+      --plan-bd:     rgba(126,184,247,0.2);
+      --wip-ink:     #ffb067;
+      --wip-bg:      rgba(255,176,103,0.07);
+      --wip-bd:      rgba(255,176,103,0.3);
+      --radius:      2px;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
+      background: var(--bg);
       background-image:
         linear-gradient(var(--grid) 1px, transparent 1px),
         linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-size: 48px 48px;
       color: var(--ink);
-      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      font-family: 'Exo 2', system-ui, sans-serif;
       font-size: 15px;
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      transition: background-color 0.2s, color 0.2s;
     }
-
-    /* ── theme toggle ── */
-    .theme-toggle {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 100;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 5px 12px;
-      font-size: 15px;
-      cursor: pointer;
-      color: var(--ink);
-      line-height: 1;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .theme-toggle:hover { border-color: var(--accent); }
-    .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
     /* ── header / hero ── */
     header {
@@ -116,21 +73,27 @@
     .hero { max-width: 860px; margin: 0 auto; }
 
     .hero-name {
-      font-size: 28px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 6px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(24px, 3.5vw, 42px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #e8f0ff 30%, var(--ink2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 10px;
     }
     .hero-title {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 13px;
       color: var(--ink3);
       margin-bottom: 4px;
       letter-spacing: 0.02em;
     }
     .hero-open {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 12px;
       color: var(--accent-text);
       margin-bottom: 20px;
@@ -142,7 +105,7 @@
       gap: 8px;
     }
     .contact-btn {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 12px;
       color: var(--ink2);
       text-decoration: none;
@@ -168,7 +131,7 @@
       display: flex;
     }
     .page-tab {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 13px;
       letter-spacing: 0.02em;
       color: var(--ink3);
@@ -229,14 +192,14 @@
     .story-dot.planned { background: transparent;     border-color: var(--plan-ink); }
     .story-dot.wip     { background: var(--accent);   border-color: var(--accent); }
     .story-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       color: var(--ink3);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
     .story-title  { font-size: 13px; font-weight: 600; color: var(--ink); }
-    .story-date   { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); }
+    .story-date   { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--ink3); }
     .story-arrow  { font-size: 18px; color: var(--border2); padding: 0 4px; margin-top: 20px; flex-shrink: 0; }
 
 
@@ -271,13 +234,13 @@
       margin-bottom: 6px;
     }
     .card-num {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       color: var(--ink3);
       letter-spacing: 0.08em;
     }
     .status {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       font-weight: 500;
       letter-spacing: 0.05em;
@@ -306,13 +269,13 @@
     .card-figures { display: flex; flex-wrap: wrap; gap: 20px; }
     .figure { display: flex; flex-direction: column; gap: 1px; }
     .figure-value {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 15px;
       font-weight: 500;
       color: var(--accent-text);
     }
     .figure-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       color: var(--ink3);
       letter-spacing: 0.03em;
@@ -336,7 +299,7 @@
     .card-expand-btn:hover { background: var(--bg3); }
     .card-expand-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
     .expand-label {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
       color: var(--ink3);
       letter-spacing: 0.04em;
@@ -368,7 +331,7 @@
     }
 
     .layers-title {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -378,7 +341,7 @@
     .layers-list { display: flex; flex-direction: column; gap: 8px; }
     .layer-row   { display: flex; gap: 12px; align-items: baseline; }
     .layer-name {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
       font-weight: 500;
       color: var(--accent-text);
@@ -391,7 +354,7 @@
     .card-page-link {
       display: inline-block;
       margin-top: 16px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
       color: var(--ink3);
       text-decoration: none;
@@ -411,7 +374,7 @@
     }
     .section-title { font-size: 15px; font-weight: 600; color: var(--ink); }
     .section-sub {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
       color: var(--ink3);
       letter-spacing: 0.03em;
@@ -431,17 +394,17 @@
       gap: 6px;
     }
     .cert-issuer {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 10px;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent-text);
     }
     .cert-name  { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.4; }
-    .cert-date  { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--ink3); }
+    .cert-date  { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--ink3); }
     .cert-verify {
       margin-top: 8px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
       color: var(--ink3);
       text-decoration: none;
@@ -460,7 +423,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'Share Tech Mono', monospace;
       font-size: 11px;
       color: var(--ink3);
     }
@@ -476,7 +439,7 @@
       .card-thumb   { display: none; }
       .story-arrow  { display: none; }
       .layer-name   { min-width: 100px; }
-      .theme-toggle { top: 12px; right: 12px; }
+
     }
     @media (max-width: 360px) {
       .hero-name   { font-size: 22px; }
@@ -486,13 +449,11 @@
 </head>
 <body>
 
-<button class="theme-toggle" id="themeToggle" aria-label="Switch colour theme">&#9728;</button>
-
 <!-- ── HERO ── -->
 <header>
   <div class="hero">
     <h1 class="hero-name">Mahmood Mubarak Rajput</h1>
-    <p class="hero-title">Platform Engineer &nbsp;·&nbsp; Altdorf, Baden-Württemberg, DE</p>
+    <p class="hero-title">DevOps Engineer &nbsp;·&nbsp; Altdorf, Baden-Württemberg, DE</p>
     <p class="hero-open">Open to platform engineering roles in Germany (on-prem / cloud Kubernetes)</p>
     <div class="hero-contacts">
       <a href="https://www.linkedin.com/in/mahmood-rajput/" class="contact-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -506,6 +467,7 @@
   <div class="page-tab-wrap">
     <button class="page-tab active" data-tab="projects" aria-selected="true">Projects</button>
     <button class="page-tab"        data-tab="certifications" aria-selected="false">Certifications</button>
+    <button class="page-tab"        data-tab="blog" aria-selected="false">Blog</button>
   </div>
 </nav>
 
@@ -618,7 +580,7 @@
               <span class="layer-tools">Azure DevOps Boards · Claude Code via MCP · GitHub Actions · human-approved merges</span>
             </div>
           </div>
-          <span style="display:inline-block;margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3);">Project page coming soon</span>
+          <a href="./projects/azure-platform-engineering/" class="card-page-link" target="_blank" rel="noopener noreferrer">View full project page &#8594;</a>
         </div>
 
       </article>
@@ -701,7 +663,7 @@
               <span class="layer-tools">vCluster IDP · Mission Critical (IEC 62443) · Large Microservices · KubeEdge · KubeVirt</span>
             </div>
           </div>
-          <p style="margin-top:16px;font-size:13px;color:var(--ink3);font-family:'IBM Plex Mono',monospace;">On hold — additional hardware required to deploy and test the full multi-node architecture.</p>
+          <p style="margin-top:16px;font-size:13px;color:var(--ink3);font-family:'Share Tech Mono',monospace;">On hold — additional hardware required to deploy and test the full multi-node architecture.</p>
           <a href="./projects/k8s-platform-production/" class="card-page-link" target="_blank" rel="noopener noreferrer">View full project page &#8594;</a>
         </div>
 
@@ -804,10 +766,24 @@
     </div>
   </div>
 
+  <!-- ══════════════════════════════════════
+       BLOG TAB
+  ══════════════════════════════════════ -->
+  <div id="tab-blog" class="tab-panel" role="tabpanel" aria-label="Blog">
+    <div class="section-header">
+      <span class="section-title">Blog</span>
+      <span class="section-sub">writing on platform engineering</span>
+    </div>
+    <div style="padding: 48px 0; text-align: center;">
+      <div style="font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-bottom: 12px;">Coming soon</div>
+      <div style="font-size: 14px; color: var(--ink3); max-width: 40ch; margin: 0 auto; line-height: 1.6;">Posts on Kubernetes, Azure platform engineering, and production operations.</div>
+    </div>
+  </div>
+
 </main>
 
 <footer>
-  <span>Mahmood Mubarak Rajput &nbsp;·&nbsp; Platform Engineer &nbsp;·&nbsp; Altdorf, Baden-Württemberg, DE</span>
+  <span>Mahmood Mubarak Rajput &nbsp;·&nbsp; DevOps Engineer &nbsp;·&nbsp; Altdorf, Baden-Württemberg, DE</span>
   <span>
     <a href="https://www.linkedin.com/in/mahmood-rajput/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     &nbsp;·&nbsp;
@@ -818,20 +794,6 @@
 </footer>
 
 <script>
-  // ── theme toggle ──
-  const html   = document.documentElement;
-  const toggle = document.getElementById('themeToggle');
-  setTheme(localStorage.getItem('theme') || 'light');
-
-  toggle.addEventListener('click', () => setTheme(html.dataset.theme === 'dark' ? 'light' : 'dark'));
-
-  function setTheme(t) {
-    html.dataset.theme    = t;
-    toggle.textContent    = t === 'dark' ? '☽' : '☀';
-    toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    localStorage.setItem('theme', t);
-  }
-
   // ── tab switching ──
   document.querySelectorAll('.page-tab').forEach(btn => {
     btn.addEventListener('click', () => {
