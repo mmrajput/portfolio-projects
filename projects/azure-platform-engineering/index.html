@@ -508,32 +508,28 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
     <span style="color:var(--mut)"> Azure Managed Grafana (Enterprise) keeps dashboards running even when the management cluster fails, reading the same stores over a managed private endpoint.</span>
   </div>
   <div class="two-col" style="margin-top:20px">
-    <details open>
-      <summary>SLOs and alerting</summary>
-      <div style="padding:14px 0 2px">
-        <ul class="iac-list">
-          <li><strong>SLO:</strong> 99.5% request success rate and 300 ms p99 latency for the Saleor API, measured over a rolling 28-day window</li>
-          <li><strong>Error budget:</strong> 3.6 hours per month; burn-rate alerts fire at 2× and 10× the budget burn rate (1-hour and 5-minute windows)</li>
-          <li><strong>Alert routing:</strong> page on high burn rate → Slack on SLO status → runbook linked in every alert body</li>
-          <li><strong>k6 load test:</strong> run before each promotion; results written to docs/slo/</li>
-          <li><strong>Game-day:</strong> one per phase; scenario and actual RTO measured and logged to docs/slo/</li>
-        </ul>
-      </div>
-    </details>
-    <details open>
-      <summary>What is instrumented</summary>
-      <div style="padding:14px 0 2px">
-        <ul class="iac-list">
-          <li><strong>AKS:</strong> kube-state-metrics, node-exporter, cAdvisor, Kubernetes events</li>
-          <li><strong>Saleor API:</strong> Django middleware emits request duration, DB query count, cache hit rate</li>
-          <li><strong>Redis:</strong> redis-exporter in the same pod</li>
-          <li><strong>PostgreSQL:</strong> postgres-exporter + pg_stat_statements</li>
-          <li><strong>App Gateway:</strong> access logs and backend health to Log Analytics</li>
-          <li><strong>ArgoCD:</strong> sync status, health, out-of-sync count</li>
-          <li><strong>Traces:</strong> OTLP from Saleor worker spans → Tempo → linked in Grafana from logs and metrics</li>
-        </ul>
-      </div>
-    </details>
+    <div style="background:var(--paper);border:1px solid var(--ink);padding:14px 18px">
+      <h3 style="font-size:17px;margin-bottom:10px">SLOs and alerting</h3>
+      <ul class="iac-list">
+        <li><strong>SLO:</strong> 99.5% request success rate and 300 ms p99 latency for the Saleor API, measured over a rolling 28-day window</li>
+        <li><strong>Error budget:</strong> 3.6 hours per month; burn-rate alerts fire at 2× and 10× the budget burn rate (1-hour and 5-minute windows)</li>
+        <li><strong>Alert routing:</strong> page on high burn rate → Slack on SLO status → runbook linked in every alert body</li>
+        <li><strong>k6 load test:</strong> run before each promotion; results written to docs/slo/</li>
+        <li><strong>Game-day:</strong> one per phase; scenario and actual RTO measured and logged to docs/slo/</li>
+      </ul>
+    </div>
+    <div style="background:var(--paper);border:1px solid var(--ink);padding:14px 18px">
+      <h3 style="font-size:17px;margin-bottom:10px">What is instrumented</h3>
+      <ul class="iac-list">
+        <li><strong>AKS:</strong> kube-state-metrics, node-exporter, cAdvisor, Kubernetes events</li>
+        <li><strong>Saleor API:</strong> Django middleware emits request duration, DB query count, cache hit rate</li>
+        <li><strong>Redis:</strong> redis-exporter in the same pod</li>
+        <li><strong>PostgreSQL:</strong> postgres-exporter + pg_stat_statements</li>
+        <li><strong>App Gateway:</strong> access logs and backend health to Log Analytics</li>
+        <li><strong>ArgoCD:</strong> sync status, health, out-of-sync count</li>
+        <li><strong>Traces:</strong> OTLP from Saleor worker spans → Tempo → linked in Grafana from logs and metrics</li>
+      </ul>
+    </div>
   </div>
 </section>
 
