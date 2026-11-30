@@ -575,28 +575,24 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
     </table></div>
   </div>
   <div class="two-col" style="margin-top:20px">
-    <details open>
-      <summary>What is and is not backed up</summary>
-      <div style="padding:14px 0 2px">
-        <ul class="iac-list">
-          <li><strong>Not backed up (rebuilt from Git):</strong> all cluster config, Helm releases, Kyverno policies, NetworkPolicies, namespaces, ArgoCD apps, certificates</li>
-          <li><strong>Backed up:</strong> PostgreSQL (PITR + geo + vaulted), uploaded media in Blob, Terraform state</li>
-          <li><strong>Azure Backup for AKS:</strong> only stateful namespaces (e.g. PVCs with queue data); not the full cluster</li>
-          <li><strong>Redis:</strong> not backed up; it is a cache and task queue — Celery tasks re-queue on worker restart</li>
-        </ul>
-      </div>
-    </details>
-    <details open>
-      <summary>DR drill and game-day</summary>
-      <div style="padding:14px 0 2px">
-        <ul class="iac-list">
-          <li>Each phase ends with a game-day: one scenario, one postmortem, actual RTO measured and written to docs/slo/</li>
-          <li>Restore tests: PostgreSQL PITR to a throwaway server; Azure Backup restore to a separate namespace; Blob point-in-time restore</li>
-          <li>Drift plan: a scheduled Terragrunt plan in CI flags any out-of-band change without applying it</li>
-          <li style="color:var(--mut)">Regional DR (Enterprise): runbook documented; region tested on demand via ADR</li>
-        </ul>
-      </div>
-    </details>
+    <div style="background:var(--paper);border:1px solid var(--ink);padding:14px 18px">
+      <h3 style="font-size:17px;margin-bottom:10px">What is and is not backed up</h3>
+      <ul class="iac-list">
+        <li><strong>Not backed up (rebuilt from Git):</strong> all cluster config, Helm releases, Kyverno policies, NetworkPolicies, namespaces, ArgoCD apps, certificates</li>
+        <li><strong>Backed up:</strong> PostgreSQL (PITR + geo + vaulted), uploaded media in Blob, Terraform state</li>
+        <li><strong>Azure Backup for AKS:</strong> only stateful namespaces (e.g. PVCs with queue data); not the full cluster</li>
+        <li><strong>Redis:</strong> not backed up; it is a cache and task queue — Celery tasks re-queue on worker restart</li>
+      </ul>
+    </div>
+    <div style="background:var(--paper);border:1px solid var(--ink);padding:14px 18px">
+      <h3 style="font-size:17px;margin-bottom:10px">DR drill and game-day</h3>
+      <ul class="iac-list">
+        <li>Each phase ends with a game-day: one scenario, one postmortem, actual RTO measured and written to docs/slo/</li>
+        <li>Restore tests: PostgreSQL PITR to a throwaway server; Azure Backup restore to a separate namespace; Blob point-in-time restore</li>
+        <li>Drift plan: a scheduled Terragrunt plan in CI flags any out-of-band change without applying it</li>
+        <li style="color:var(--mut)">Regional DR (Enterprise): runbook documented; region tested on demand via ADR</li>
+      </ul>
+    </div>
   </div>
 </section>
 </main>
