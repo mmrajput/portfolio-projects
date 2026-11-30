@@ -37,9 +37,9 @@ h1{font-size:clamp(32px,4.2vw,46px);font-weight:600}h2{font-size:28px;font-weigh
 .top h1{flex:1 1 560px}.mode{flex:none}
 .lede{color:var(--mut);max-width:72ch;margin:12px 0 0}
 .mono,.num{font-family:"Share Tech Mono",monospace}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:24px}
-.fg{background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--acc);padding:12px 16px}
-.fg b{display:block;font:500 clamp(24px,3vw,32px)/1.1 "Share Tech Mono",monospace;color:var(--head);white-space:nowrap}.fg span{color:var(--mut);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:24px;align-items:stretch}
+.fg{background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--acc);padding:12px 16px;display:flex;flex-direction:column;gap:4px}
+.fg b{font:500 clamp(24px,3vw,32px)/1.1 "Share Tech Mono",monospace;color:var(--head);white-space:nowrap}.fg span{color:var(--mut);font-size:14px;margin-top:auto}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;border-bottom:1px solid var(--ink)}
 .tabs a{font:600 17px "Inter",sans-serif;color:var(--mut);text-decoration:none;padding:10px 16px;border-bottom:3px solid transparent;min-height:44px}
 .tabs a[aria-selected=true]{color:var(--head);border-color:var(--acc)}.tabs a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -73,12 +73,15 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd)}th{font
 td.r,th.r{text-align:right;font-family:"Share Tech Mono",monospace;white-space:nowrap}tbody tr{cursor:pointer}tbody tr:hover{background:var(--s2)}
 tr.sel{background:var(--hi)}
 details{margin-top:18px;background:var(--paper);border:1px solid var(--ink);padding:10px 14px}summary{cursor:pointer;font:600 17px "Inter",sans-serif;min-height:32px}
-.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;counter-reset:s}
-.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--c,var(--ink));padding:14px 16px}
-.steps li h3::before{content:counter(s)" ";color:var(--acc-ink);font-family:"Share Tech Mono",monospace;font-size:16px;margin-right:4px}
-.who{font-size:13px;color:var(--c);font-family:"Share Tech Mono",monospace}.steps p{margin:6px 0 0;font-size:15px}.gr{color:var(--mut);font-size:14px}
-.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ph button{flex:1 1 150px;text-align:left}
-.ph button small{display:block;color:inherit;opacity:.75;font-size:13px;font-family:"Share Tech Mono",monospace}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;counter-reset:s;align-items:stretch}
+.steps li{counter-increment:s;background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--c,var(--ink));padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.steps li h3{font-size:17px;display:flex;align-items:baseline;gap:6px;min-height:24px}
+.steps li h3::before{content:counter(s,decimal-leading-zero);color:var(--acc-ink);font-family:"Share Tech Mono",monospace;font-size:15px;font-weight:400}
+.who{font-size:13px;color:var(--c);font-family:"Share Tech Mono",monospace;min-height:20px}
+.steps p{margin:0;font-size:14.5px;line-height:1.5}
+.steps p.gr{color:var(--mut);font-size:13.5px;margin-top:auto;padding-top:8px;border-top:1px solid var(--bd)}
+.ph{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:stretch}.ph button{flex:1 1 150px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.ph button small{color:inherit;opacity:.75;font-size:13px;font-family:"Share Tech Mono",monospace;margin-top:auto}
 .pd{margin-top:12px;background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--acc);padding:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
 .pd h4{font:600 15px "Inter",sans-serif;color:var(--mut);margin:0 0 4px}.pd p{margin:0;font-size:15px}
 .cb{background:var(--paper);border:1px solid var(--bd);color:var(--acc-ink);font-size:14px;padding:6px 10px;min-height:36px;margin:0 6px 6px 0}
@@ -100,13 +103,28 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 .sec-layer{background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--c,var(--bd));padding:14px 18px;margin-bottom:8px}
 .sec-layer h4{font:600 15px "Inter",sans-serif;margin:0 0 4px;color:var(--head)}.sec-layer p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
 .obs-path{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-bottom:12px}
-.obs-node{background:var(--paper);border:1px solid var(--ink);padding:10px 14px;flex:1 1 120px}
-.obs-node strong{display:block;font:600 13px "Inter",sans-serif;white-space:nowrap;margin-bottom:2px}.obs-node span{font-size:12px;color:var(--mut)}
+.obs-node{background:var(--paper);border:1px solid var(--ink);padding:10px 14px;flex:1 1 120px;display:flex;flex-direction:column;gap:2px}
+.obs-node strong{display:block;font:600 13px "Inter",sans-serif;white-space:nowrap}.obs-node span{font-size:12px;color:var(--mut)}
 .obs-arr{display:flex;align-items:center;padding:0 8px;color:var(--mut);font-size:16px}
-.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px}
-.tier-card{background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--c,var(--bd));padding:14px 16px}
-.tier-card b{display:block;font:600 15px "Inter Tight",sans-serif;color:var(--head);margin-bottom:2px}
-.tier-card code{color:var(--mut);font-size:12px;font-family:"Share Tech Mono",monospace;display:block;margin-bottom:8px}.tier-card p{margin:0;font-size:13.5px;line-height:1.5}
+.tier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:16px;align-items:stretch}
+.tier-card{background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--c,var(--bd));padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.tier-card b{font:600 15px "Inter Tight",sans-serif;color:var(--head);min-height:40px;display:block}
+.tier-card code{color:var(--mut);font-size:12px;font-family:"Share Tech Mono",monospace;display:block;padding-bottom:8px;margin-bottom:4px;border-bottom:1px solid var(--bd)}.tier-card p{margin:0;font-size:13.5px;line-height:1.5}
+.gitops-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (max-width:720px){.gitops-grid{grid-template-columns:minmax(0,1fr)}}
+.gitops-src{background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--acc);padding:14px 18px;grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:baseline}
+.gitops-src h3{font-size:17px}
+.gitops-src p{margin:0;color:var(--mut);font-size:14px}
+.gitops-plane{background:var(--paper);border:1px solid var(--ink);padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.plane-head{padding-bottom:10px;border-bottom:1px solid var(--bd);min-height:96px}
+.plane-head h3{margin:4px 0;font-size:17px}
+.gitops-plane .inner-box{margin:0;flex:1 1 0;display:flex;flex-direction:column;justify-content:flex-start}
+.plane-head p{margin:0;color:var(--mut);font-size:14px}
+.plane-tag{font:600 11px "Inter",sans-serif;color:var(--acc-ink);letter-spacing:.08em;display:block}
+.handoff{margin-top:12px;background:var(--paper);border:1px solid var(--ink);border-left:4px solid var(--acc);padding:14px 18px}
+.handoff .inner-label{color:var(--acc-ink);margin-bottom:6px}
+.handoff p{margin:0;font-size:14.5px;line-height:1.55}
+@media (max-width:600px){.gitops-src{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -166,8 +184,45 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 <section class="band" id="v-gitops" style="padding-top:0">
   <h2 style="margin-top:24px">Two planes, one Git repository</h2>
   <p class="lede">Terraform owns every Azure resource. ArgoCD owns every Kubernetes resource. The only handoff is the cluster secret that Terraform writes after AKS is reachable — from that point, Git drives every cluster state change.</p>
-  <div class="svgwrap scroll" style="margin-top:16px">
-    <img src="diagrams/gitops-ownership.svg" alt="Infrastructure ownership: GitHub as source of truth, Terraform for Azure resources, ArgoCD for Kubernetes state, cluster-secret bridge between them" style="display:block;width:100%;min-width:700px;height:auto">
+  <div class="gitops-grid">
+    <div class="gitops-src">
+      <h3>GitHub <span class="plane-tag" style="display:inline;margin-left:8px">SOURCE OF TRUTH</span></h3>
+      <p>One repository holds Terragrunt stacks, Helm charts, ArgoCD applications, Kyverno policies and workflows. Every change to the platform is a pull request against it.</p>
+    </div>
+    <div class="gitops-plane">
+      <div class="plane-head">
+        <span class="plane-tag">AZURE PLANE</span>
+        <h3>Terraform · Terragrunt</h3>
+        <p>Owns every Azure resource. Applied by GitHub Actions on the hub runner, gated per environment.</p>
+      </div>
+      <div class="inner-box">
+        <div class="inner-label">PERSISTENT LAYER · survives between sessions</div>
+        <p style="margin:0;font-size:13.5px">Resource groups · managed identities · Azure Policy · Log Analytics · Terraform state backend</p>
+      </div>
+      <div class="inner-box">
+        <div class="inner-label">PER-SESSION · built up, torn down</div>
+        <p style="margin:0;font-size:13.5px">Hub and spoke VNets · private AKS · Key Vault · ACR · PostgreSQL · private endpoints</p>
+      </div>
+    </div>
+    <div class="gitops-plane">
+      <div class="plane-head">
+        <span class="plane-tag">KUBERNETES PLANE</span>
+        <h3>ArgoCD · GitOps</h3>
+        <p>Owns every Kubernetes resource. App of apps and ApplicationSets sync every cluster from Git.</p>
+      </div>
+      <div class="inner-box">
+        <div class="inner-label">PLATFORM ADD-ONS</div>
+        <p style="margin:0;font-size:13.5px">Prometheus · Loki · Tempo · Grafana · cert-manager · KEDA · Kyverno · Secrets Store CSI</p>
+      </div>
+      <div class="inner-box">
+        <div class="inner-label">WORKLOAD</div>
+        <p style="margin:0;font-size:13.5px">Saleor API · Worker · Storefront · in-cluster Redis · Gateway API HTTPRoutes</p>
+      </div>
+    </div>
+  </div>
+  <div class="handoff">
+    <div class="inner-label">HANDOFF · the only bridge between the two planes</div>
+    <p>After AKS is reachable, Terraform writes a <span class="mono">cluster-secret</span> into the management cluster's ArgoCD namespace. ArgoCD reads it to register the new cluster and starts syncing. From that point Terraform never touches Kubernetes, and ArgoCD never touches Azure.</p>
   </div>
   <p class="note" style="margin-top:10px">Full detail: <span class="mono">docs/architecture/05-iac-terragrunt.md</span> · <span class="mono">08-deployment-workflow.md</span></p>
 </section>
@@ -175,10 +230,12 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 <section class="band" id="v-delivery" style="padding-top:0">
   <h2 style="margin-top:24px">One change, end to end</h2>
   <p class="lede">Every ticket in every phase follows the same loop. A human approves the backlog, every architecture decision and every merge; Claude Code drafts and implements under guardrails.</p>
-  <div class="svgwrap scroll" style="margin-top:16px">
-    <img src="diagrams/delivery-workflow.svg" alt="Delivery workflow: 9 steps from Plan to Verify, showing actor and description for each" style="display:block;width:100%;min-width:700px;height:auto">
+  <div class="legend" style="margin:14px 0 4px">
+    <span><i style="background:var(--acc);border-color:var(--acc)"></i>Claude Code</span>
+    <span><i style="background:var(--ink);border-color:var(--ink)"></i>Engineer</span>
+    <span><i style="background:var(--mut);border-color:var(--mut)"></i>Automation</span>
   </div>
-  <ol id="steps" hidden></ol>
+  <ol id="steps" class="steps"></ol>
 
   <h2 style="margin-top:40px">Six phases, each released before the next starts</h2>
   <p class="lede">Each phase is a vertical slice that is coded, deployed, documented and tagged. Select a phase; its components open on the architecture map.</p>
@@ -193,7 +250,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 <section class="band" id="v-security" style="padding-top:0">
   <h2 style="margin-top:24px">Defense in depth: five layers and a supply chain</h2>
   <p class="lede">Each layer assumes the outer one has already been breached. Identity is the first control, not the network; the network is not the last. Supply chain security closes the gap between "image built" and "image admitted" by the cluster.</p>
-  <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start;margin-top:20px" class="sec-wrap">
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;margin-top:20px" class="sec-wrap">
     <div>
       <div class="sec-layer" style="--c:var(--acc)">
         <h4>1 · Identity &amp; Access</h4>
@@ -570,7 +627,7 @@ $("#dg").addEventListener("keydown",e=>{const g=e.target.closest(".nd");if(g&&(e
 $("#tbl").addEventListener("click",e=>{const r=e.target.closest("tr[data-id]");if(r)pick(r.dataset.id,true)});
 document.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.v;document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x===b));all()}));
 
-/* steps list is replaced by diagrams/delivery-workflow.svg in v-delivery */
+$("#steps").innerHTML=S.map((s,i)=>`<li style="--c:var(${s.c})"><h3>${s.t}</h3><div class="who">${s.w}</div><p>${s.x}</p><p class="gr">${s.g}</p></li>`).join("");
 $("#loop").innerHTML=L.map((s,i)=>`<span>${s}</span>${i<L.length-1?"<em>→</em>":""}`).join("");
 let phase=1;
 function drawPhase(){
@@ -586,6 +643,7 @@ function route(){const h=location.hash.slice(1);const tabs=["architecture","gito
  for(const t of tabs){const vs=$("#v-"+t),tb=$("#t-"+t);if(vs)vs.hidden=t!==active;if(tb)tb.setAttribute("aria-selected",t===active)}}
 window.addEventListener("hashchange",route);
 route();all();drawPhase();
+
 }
 </script>
 </body>
