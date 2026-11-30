@@ -274,7 +274,10 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
   <h2 style="margin-top:24px">What using this platform feels like for a team</h2>
   <p class="lede">A product team doesn't operate the landing zone, the cluster, or the pipelines — they declare a service and the platform does everything between them and production. Below: the golden path for shipping a new service, the contract every workload must meet, the self-service surface available without a ticket to the platform team, and where the abstraction ends.</p>
 
-  <h3 style="margin-top:28px">Golden path: from empty repo to prod</h3>
+  <p class="note" style="margin-top:14px;font-style:italic">Expand any section below.</p>
+
+  <details style="margin-top:12px">
+  <summary style="font-size:19px">Golden path: from empty repo to prod</summary>
   <p class="note">Six steps. None requires platform-team involvement; policies and templates do the enforcement.</p>
   <ol class="steps" style="margin-top:12px">
     <li style="--c:var(--acc)"><h3>Scaffold <span style="font:400 12px 'Share Tech Mono',monospace;color:var(--mut);margin-left:6px">new service only · once per repo</span></h3><p><span class="mono">gh repo create --template platform-service-template</span> produces a Kyverno-compliant Dockerfile, Helm chart inheriting from <span class="mono">platform-chart</span>, full CI workflow and a prefilled SLO file. The new repo lands in a passing state on day one.</p><p class="gr">For updates to an existing service, skip to step 2. The template is itself under CODEOWNERS and versioned.</p></li>
@@ -284,8 +287,10 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
     <li style="--c:var(--ink)"><h3>Expose</h3><p>An HTTPRoute declared in the Helm chart lands the service behind Application Gateway for Containers automatically via Gateway API labels. Cert-manager issues TLS.</p><p class="gr">Default-deny NetworkPolicy still applies; the service declares its ingress and egress.</p></li>
     <li style="--c:var(--ink)"><h3>Promote</h3><p>Promotion is a PR that moves the image digest from the dev values file to the prod values file in Git. No rebuild — the same signed artifact moves forward.</p><p class="gr">Prod syncs after an environment approval; the digest is the audit trail.</p></li>
   </ol>
+  </details>
 
-  <h3 style="margin-top:36px">Workload contract</h3>
+  <details>
+  <summary style="font-size:19px">Workload contract</summary>
   <p class="note">What every workload must declare. Enforced at admission by Kyverno and Azure Policy, not reviewed by hand.</p>
   <div class="two-col" style="margin-top:12px">
     <div class="sec-layer" style="--c:var(--acc)">
@@ -322,8 +327,10 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
       </ul>
     </div>
   </div>
+  </details>
 
-  <h3 style="margin-top:36px">Self-service surface</h3>
+  <details>
+  <summary style="font-size:19px">Self-service surface</summary>
   <p class="note">What a team can do without opening a ticket. Every item here is backed by code, not a page in a wiki.</p>
   <div class="tier-grid" style="margin-top:12px">
     <div class="tier-card" style="--c:var(--acc)">
@@ -367,8 +374,10 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
       <p>Put the secret in Key Vault, reference by name in the chart. The CSI driver mounts it at pod start with Workload Identity — no secret value in Git, no env var.</p>
     </div>
   </div>
+  </details>
 
-  <h3 style="margin-top:36px">Abstraction boundary</h3>
+  <details>
+  <summary style="font-size:19px">Abstraction boundary</summary>
   <p class="note">Where platform responsibility ends and team responsibility begins. Nothing in between is undefined.</p>
   <div class="two-col" style="margin-top:12px">
     <div class="sec-layer" style="--c:var(--acc)">
@@ -399,6 +408,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
     </div>
   </div>
   <p class="note" style="margin-top:14px">Full detail: <span class="mono">docs/architecture/10-workload-contract.md</span> · <span class="mono">06-environments.md</span> · <span class="mono">08-deployment-workflow.md</span></p>
+  </details>
 </section>
 
 <section class="band" id="v-security" style="padding-top:0">
