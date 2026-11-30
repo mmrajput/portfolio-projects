@@ -173,7 +173,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
   </div>
   <div class="map">
     <figure style="margin:0">
-      <div class="svgwrap scroll"><svg id="dg" viewBox="0 0 1200 760" role="img" aria-label="Azure landing zone: persistent layer, delivery tools, edge, hub VNet, prod and non-prod spokes, data spoke and resilience operations"></svg></div>
+      <div class="svgwrap scroll"><svg id="dg" viewBox="0 0 1200 770" role="img" aria-label="Azure landing zone: persistent layer, delivery tools, edge, hub VNet, prod and non-prod spokes, data spoke and resilience operations"></svg></div>
       <div class="legend"><span><i></i>Demo: built</span><span><i class="d"></i>Enterprise: documented only</span><span>Faded: outside the selected view</span></div>
       <figcaption class="note">Traffic enters through Front Door in the Enterprise design and straight through Application Gateway for Containers in the Demo. ArgoCD on the management cluster syncs every spoke from Git. Prod PostgreSQL is mirrored into the data spoke.</figcaption>
     </figure>
@@ -462,8 +462,8 @@ const Z=[
  {id:"hub",x:370,y:165,w:340,h:435,t:"Hub VNet",s:"",c:"--virt"},
  {id:"prod",x:720,y:165,w:470,h:300,t:"Prod spoke",s:"",c:"--app"},
  {id:"np",x:720,y:475,w:470,h:125,t:"Non-prod spokes",s:"",c:"--gitops"},
- {id:"data",x:10,y:610,w:560,h:140,t:"Data spoke",s:"mirrored from prod PostgreSQL",c:"--stor"},
- {id:"ops",x:580,y:610,w:610,h:140,t:"Resilience and security operations",s:"",c:"--obs"}];
+ {id:"data",x:10,y:610,w:560,h:150,t:"Data spoke",s:"mirrored from prod PostgreSQL",c:"--stor"},
+ {id:"ops",x:580,y:610,w:614,h:150,t:"Resilience and security operations",s:"",c:"--obs"}];
 const ACT=[{id:"shop",n:"Shoppers",x:25,y:205},{id:"dc",n:"Customer datacenter",x:25,y:275,ent:1},{id:"adm",n:"Admins, developers",x:25,y:425}];
 // tag: demo|ent  need: ess|opt  dc/ec: EUR per month (null = not priced)  src: calc|list|est|free
 const N=[
