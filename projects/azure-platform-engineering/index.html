@@ -611,7 +611,7 @@ const inPhase=n=>pf===0||n.ph===pf;
 const shown=n=>view==="demo"?n.dc:n.ec;
 
 $("#figs").innerHTML=[
- [String(N.length)+" services","each with rationale and alternatives"],
+ [String(N.length)+" components","each with rationale and alternatives"],
  [eur0(N.reduce((a,n)=>a+(n.dc||0),0)),"Demo, 24/7 ceiling if left on"],
  ["≈ "+eur0(N.filter(n=>n.need==="ess").reduce((a,n)=>a+(n.ec||0),0)),"Enterprise essentials per month"],
  ["6 phases","v0.1 to v0.6, each released"]].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
