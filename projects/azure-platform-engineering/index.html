@@ -9,11 +9,11 @@
   <meta property="og:type"         content="website">
   <meta property="og:url"          content="https://mmrajput.github.io/project-portfolio/projects/azure-platform-engineering/">
   <meta property="og:title"        content="Azure Platform Engineering: AKS on Landing Zone">
-  <meta property="og:description"  content="Hub-and-spoke AKS landing zone on Azure with Terraform/Terragrunt, Cilium, ArgoCD, and enterprise governance. Demo at €1.27/hr.">
+  <meta property="og:description"  content="A production Kubernetes platform on an Azure landing zone — Terraform/Terragrunt, Cilium, ArgoCD, policy-as-code, signed supply chain. Each service annotated with the reasoning and alternatives behind it.">
   <meta property="og:image"        content="https://mmrajput.github.io/project-portfolio/preview.png">
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Azure Platform Engineering: AKS on Landing Zone">
-  <meta name="twitter:description" content="Hub-and-spoke AKS landing zone on Azure with Terraform/Terragrunt, Cilium, ArgoCD, and enterprise governance. Demo at €1.27/hr.">
+  <meta name="twitter:description" content="A production Kubernetes platform on an Azure landing zone — Terraform/Terragrunt, Cilium, ArgoCD, policy-as-code, signed supply chain. Each service annotated with the reasoning and alternatives behind it.">
   <meta name="twitter:image"       content="https://mmrajput.github.io/project-portfolio/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,15 +140,15 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 </nav>
 
 <header class="band">
-  <div class="top"><h1>An enterprise AKS platform, built and demoed for €1.27 an hour</h1>
+  <div class="top"><h1>An enterprise Azure platform, designed and engineered end to end</h1>
 </div>
-  <p class="lede">The full Azure design for a Kubernetes e-commerce platform (Saleor as the reference workload). Solid parts are the Demo, built by one engineer and destroyed after each session. Dashed parts are the Enterprise design: documented with the reason each is needed at scale, never deployed. Select any service to see why it was chosen, whether it is essential, and what it costs.</p>
+  <p class="lede">A production Kubernetes platform on an Azure landing zone — hub-and-spoke network, private AKS with Cilium, Terraform/Terragrunt paved paths, ArgoCD GitOps, policy-as-code, signed supply chain and full observability. Saleor is the reference workload. Each service in the design carries the reason it was chosen, what it replaces, and whether it is essential at scale. The Demo subset is actually built from code to validate the design in practice.</p>
   <div class="figs" id="figs"></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;" aria-label="Technical highlights">
     <span class="hl"><strong>Supply-chain security</strong> · keyless Cosign · SBOM · build provenance · Kyverno admission</span>
     <span class="hl"><strong>eBPF networking</strong> · Azure CNI powered by Cilium · default-deny NetworkPolicy</span>
     <span class="hl"><strong>GitOps</strong> · ArgoCD app of apps · ApplicationSets · cluster-secret bridge</span>
-    <span class="hl"><strong>FinOps</strong> · Infracost on every PR · OpenCost per namespace · cost per session</span>
+    <span class="hl"><strong>FinOps</strong> · Infracost on every PR · OpenCost per namespace · per-run cost tracking</span>
     <span class="hl"><strong>Policy-as-code</strong> · Azure Policy · Conftest · Kyverno, all in Terraform</span>
     <span class="hl"><strong>AI-assisted engineering</strong> · Claude Code under read-only identity and guardrails</span>
   </div>
@@ -201,11 +201,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
         <p>Owns every Azure resource. Applied by GitHub Actions on the hub runner, gated per environment.</p>
       </div>
       <div class="inner-box">
-        <div class="inner-label">PERSISTENT LAYER · survives between sessions</div>
+        <div class="inner-label">PERSISTENT LAYER · always on</div>
         <p style="margin:0;font-size:13.5px">Resource groups · managed identities · Azure Policy · Log Analytics · Terraform state backend</p>
       </div>
       <div class="inner-box">
-        <div class="inner-label">PER-SESSION · built up, torn down</div>
+        <div class="inner-label">TRANSIENT · built up and torn down to control cost</div>
         <p style="margin:0;font-size:13.5px">Hub and spoke VNets · private AKS · Key Vault · ACR · PostgreSQL · private endpoints</p>
       </div>
     </div>
@@ -247,8 +247,8 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
   <div class="ph" id="ph" role="group" aria-label="Phases"></div>
   <div class="pd" id="pd" aria-live="polite"></div>
 
-  <h2 style="margin-top:40px">Every working session</h2>
-  <p class="lede">Nothing runs between sessions except the persistent layer, so cost stays per session.</p>
+  <h2 style="margin-top:40px">Demo lifecycle: build up, tear down</h2>
+  <p class="lede">Nothing stays running between runs except the persistent layer, so demo cost is bounded per run — either torn down from code or paused between uses.</p>
   <div class="loop" id="loop"></div>
 </section>
 
@@ -305,7 +305,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
         <h3 style="margin-bottom:10px">Detection</h3>
         <ul class="iac-list">
           <li>Azure Monitor: cost anomalies, new role assignments, policy non-compliance</li>
-          <li>Defender for Containers: runtime threat detection, image CVE assessment, Kubernetes posture (by session in Demo)</li>
+          <li>Defender for Containers: runtime threat detection, image CVE assessment, Kubernetes posture (on-demand in Demo)</li>
           <li>Alertmanager: SLO burn-rate alerts, infrastructure alerts routed to on-call</li>
           <li>Kubernetes audit log retained in Log Analytics</li>
           <li style="color:var(--mut)">Microsoft Sentinel: cross-source correlation — Enterprise only</li>
@@ -325,7 +325,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
       <div class="obs-arr">→</div>
       <div class="obs-node"><strong>Diagnostic settings</strong><span>streamed to Log Analytics per resource</span></div>
       <div class="obs-arr">→</div>
-      <div class="obs-node"><strong>Log Analytics</strong><span>persistent, capped, retained between sessions</span></div>
+      <div class="obs-node"><strong>Log Analytics</strong><span>persistent, capped, always on</span></div>
       <div class="obs-arr">→</div>
       <div class="obs-node"><strong>Azure Monitor alerts</strong><span>cost, policy, role changes, Service Health</span></div>
       <div class="obs-arr">→</div>
@@ -408,7 +408,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
     <div class="scroll"><table class="stack">
       <thead><tr><th>Scenario</th><th class="r">RPO</th><th class="r">RTO</th><th>Method</th><th>Demo / Enterprise</th></tr></thead>
       <tbody>
-        <tr><td>Session rebuild (planned)</td><td class="r mono">0</td><td class="r mono">20 min</td><td>terragrunt apply + ArgoCD sync</td><td>Demo</td></tr>
+        <tr><td>Demo rebuild (planned)</td><td class="r mono">0</td><td class="r mono">20 min</td><td>terragrunt apply + ArgoCD sync</td><td>Demo</td></tr>
         <tr><td>Node failure</td><td class="r mono">0</td><td class="r mono">5 min</td><td>Cluster autoscaler replaces node; ArgoCD reschedules</td><td>Demo</td></tr>
         <tr><td>Pod crash</td><td class="r mono">0</td><td class="r mono">&lt; 1 min</td><td>Kubernetes liveness probe + restart policy</td><td>Demo</td></tr>
         <tr><td>Data corruption</td><td class="r mono">5 min</td><td class="r mono">30 min</td><td>PostgreSQL point-in-time restore</td><td>Demo</td></tr>
@@ -473,9 +473,9 @@ const N=[
  why:"MFA for every human, just-in-time admin roles through PIM with a second approver, break-glass accounts, and Workload Identity so no pod or pipeline holds a secret. GitHub reaches Azure through OIDC federation.",alt:"Standing Owner roles (permanent blast radius); service principal secrets in CI (rotation and leakage risk).",
  xtra:"PIM needs Entra ID P2: free trial in phase 2, then about $9 per user per month, billed outside Azure."},
 {id:"law",z:"global",x:299,y:58,w:125,n:"Log Analytics",f:"Log Analytics workspace and Azure Monitor alerts",tag:"demo",need:"ess",dc:67.10,ec:80,src:"calc",esrc:"est",ph:1,doc:"12",
- why:"The only source for Azure resource logs, the Activity Log, Service Health and Entra sign-ins. It lives in the persistent layer with a daily cap, so security alerts keep working between sessions.",alt:"Container Insights and Managed Prometheus for Kubernetes (cost at volume; the self-hosted stack covers Kubernetes instead)."},
+ why:"The only source for Azure resource logs, the Activity Log, Service Health and Entra sign-ins. It lives in the persistent layer with a daily cap, so security alerts keep working between runs.",alt:"Container Insights and Managed Prometheus for Kubernetes (cost at volume; the self-hosted stack covers Kubernetes instead)."},
 {id:"finops",z:"global",x:436,y:58,w:125,n:"FinOps",f:"Budgets, cost exports, Infracost, OpenCost",tag:"demo",need:"ess",dc:0,ec:0,src:"free",ph:1,doc:"14",
- why:"Budget alerts at 50, 80 and 100% of €450, Infracost on every pull request, OpenCost per namespace, daily cost exports, and the real cost of each session appended to a log.",alt:"Checking the portal after the bill arrives."},
+ why:"Budget alerts at 50, 80 and 100% of €450, Infracost on every pull request, OpenCost per namespace, daily cost exports, and the real cost of each run logged.",alt:"Checking the portal after the bill arrives."},
 {id:"tf",z:"global",x:573,y:58,w:125,n:"State backend",f:"Terraform state storage account",tag:"demo",need:"ess",dc:null,ec:5,src:"calc",esrc:"est",ph:1,doc:"05, 13",
  why:"RA-GZRS with versioning, soft delete and a delete lock, accessed with Entra ID instead of keys. Every rebuild depends on it, so it is recovery tier 0.",alt:"Terraform Cloud (another vendor and identity); local state (no locking, no history).",
  xtra:"Demo cost is inside the €2.77 Blob storage line."},
@@ -498,7 +498,7 @@ const N=[
 {id:"dns",z:"hub",x:385,y:370,w:150,n:"DNS Resolver",f:"DNS Private Resolver with conditional forwarders",tag:"ent",need:"opt",dc:null,ec:350,src:"est",ph:null,doc:"03",
  why:"Lets on-premises machines resolve private endpoints, and Azure resolve on-premises names.",alt:"DNS forwarder VMs (patching, availability on you).",cond:"Only together with the VPN Gateway. Price from memory, not confirmed."},
 {id:"bas",z:"hub",x:385,y:425,w:150,n:"Bastion · tunnel",f:"Azure Bastion Standard with the native AKS tunnel",tag:"demo",need:"opt",dc:190.04,ec:190,src:"calc",esrc:"calc",ph:3,doc:"03, 11",
- why:"Reaches the private AKS API and nodes without any public IP. In the Demo it is switched on only for sessions that need a UI, because az aks command invoke covers the command line.",alt:"A jumpbox VM (patching and exposure); point-to-site VPN (client setup).",cond:"Optional: command invoke is enough for most work."},
+ why:"Reaches the private AKS API and nodes without any public IP. In the Demo it is switched on only for runs that need a UI, because az aks command invoke covers the command line.",alt:"A jumpbox VM (patching and exposure); point-to-site VPN (client setup).",cond:"Optional: command invoke is enough for most work."},
 {id:"pdns",z:"hub",x:385,y:480,w:150,n:"Private DNS zones",f:"Private DNS zones owned by the hub",tag:"demo",need:"ess",dc:5.75,ec:10,src:"calc",esrc:"est",ph:3,doc:"03, 08",
  why:"One set of privatelink zones, including the AKS API zone, owned by the hub and linked to every VNet, so each private endpoint resolves everywhere.",alt:"Zones per spoke (split resolution and drift)."},
 {id:"kv",z:"hub",x:545,y:205,w:150,n:"Key Vault",f:"Key Vault with Secrets Store CSI",tag:"demo",need:"ess",dc:0,ec:5,src:"calc",esrc:"est",ph:3,doc:"11",
@@ -526,7 +526,7 @@ const N=[
 {id:"bk",z:"prod",x:960,y:270,w:215,n:"Backup for AKS",f:"Azure Backup for AKS",tag:"demo",need:"ess",dc:32.32,ec:60,src:"calc",esrc:"est",ph:6,doc:"13",
  why:"Vaulted, immutable backups of stateful namespaces only; everything else is rebuilt from Git. Restores are timed in a game-day.",alt:"Velero (a second backup tool to run); backing up whole clusters (they are code)."},
 {id:"def",z:"prod",x:960,y:340,w:215,n:"Defender Containers",f:"Microsoft Defender for Containers",tag:"demo",need:"ess",dc:61.67,ec:180,src:"calc",esrc:"est",ph:6,doc:"11",
- why:"Runtime threat detection, image vulnerability assessment and Kubernetes posture. In the Demo it is switched on only in sessions that demonstrate it; in the Enterprise design it is always on.",alt:"Falco and Trivy operator self-hosted (rules, tuning and alert routing on you)."},
+ why:"Runtime threat detection, image vulnerability assessment and Kubernetes posture. In the Demo it is switched on only during runs that demonstrate it; in the Enterprise design it is always on.",alt:"Falco and Trivy operator self-hosted (rules, tuning and alert routing on you)."},
 {id:"dev",z:"np",x:735,y:512,w:215,n:"Dev spoke · AKS",f:"Dev spoke: AKS with its own PostgreSQL",tag:"demo",need:"ess",dc:120.95,ec:125,src:"calc",esrc:"est",ph:3,doc:"06",
  why:"Where every change lands first. Spot user pool, same modules as prod; promotion to prod is the same image digest moving in Git.",alt:"Testing in prod.",xtra:"Its PostgreSQL and gateway are counted in those rows."},
 {id:"qa",z:"np",x:960,y:512,w:215,n:"QA spoke",f:"QA environment between dev and prod",tag:"ent",need:"opt",dc:null,ec:140,src:"est",ph:null,doc:"01",
@@ -562,9 +562,9 @@ const AR=[
 const P=[
  {n:1,t:"Foundation",r:"v0.1",ids:["tf","finops","law","gh","ado","cc"],done:"Repository, CI with tests from day one, the Terraform state backend, the persistent layer (resource groups, OIDC identities, budgets, Log Analytics), GitHub hardening, the Azure DevOps project.",docs:"05, 06, 07, 09, 08, 11, 13",tools:"Terraform, Terragrunt, GitHub Actions, Azure DevOps Boards and MCP, Claude Code, Infracost, Conftest",dec:"Region ADR (West Europe with North Europe) after checking that each service can be created. The first module, network, is reviewed closely and frozen as the pattern every later module copies.",cost:"€0–10: only the persistent layer"},
  {n:2,t:"Governance",r:"v0.2",ids:["policy","entra"],done:"Management groups and Azure Policy in Terraform, Entra groups, PIM-eligible roles with an approver, break-glass accounts, first security alerts.",docs:"04, 02, 05, 11, 13",tools:"Terraform (azurerm, azuread), Azure Policy, Entra ID P2 trial, Conftest",dec:"Start the Entra ID P2 trial here, with a second approver identity, and export Conditional Access as code before the trial ends.",cost:"Inside the €0–10 above"},
- {n:3,t:"Hub and first cluster",r:"v0.3",ids:["nat","pdns","kv","acr","run","mgmt","pe","bas","dev"],done:"Four hub stacks, the hub runner, images mirrored into ACR, the dev spoke, private AKS with Cilium, ArgoCD and the monitoring stack running.",docs:"01, 03, 05, 06, 07, 08, 12, 11, 13",tools:"Terragrunt, AKS, Cilium, ArgoCD, Helm, Prometheus, Loki, Tempo, Grafana",dec:"How to reach private clusters (command invoke first, Bastion only for UI sessions) and mirroring images by digest so policy can allow ACR only.",cost:"Phases 3–4: about 8 sessions, €45–80"},
+ {n:3,t:"Hub and first cluster",r:"v0.3",ids:["nat","pdns","kv","acr","run","mgmt","pe","bas","dev"],done:"Four hub stacks, the hub runner, images mirrored into ACR, the dev spoke, private AKS with Cilium, ArgoCD and the monitoring stack running.",docs:"01, 03, 05, 06, 07, 08, 12, 11, 13",tools:"Terragrunt, AKS, Cilium, ArgoCD, Helm, Prometheus, Loki, Tempo, Grafana",dec:"How to reach private clusters (command invoke first, Bastion only for UI runs) and mirroring images by digest so policy can allow ACR only.",cost:"Phases 3–4: about 8 runs, €45–80"},
  {n:4,t:"Workload live in dev",r:"v0.4",ids:["pg","agc","redis","blob"],done:"PostgreSQL and Blob behind private endpoints, Application Gateway for Containers, in-cluster Redis, platform add-ons, Saleor signed and reachable over HTTPS, dashboards.",docs:"10, 05, 07, 08, 12, 11, 13",tools:"Saleor Helm chart (written for the project), Gateway API, Cosign, Trivy, Syft",dec:"Entra ID authentication for the database where the driver supports it, a password in Key Vault only with an ADR. If time runs short, the project stops here with a working platform.",cost:"Inside the €45–80 above"},
- {n:5,t:"Promotion",r:"v0.5",ids:["paks"],done:"The prod spoke, image signing enforced by Kyverno, promotion dev to prod through GitOps.",docs:"06, 08, 01, 10, 11, 13",tools:"Kyverno, ArgoCD ApplicationSets, GitHub environments with approval",dec:"Prod is applied by a gated workflow, one stack per job, after an environment approval.",cost:"Phases 5–6: about 6 sessions, €75–100"},
+ {n:5,t:"Promotion",r:"v0.5",ids:["paks"],done:"The prod spoke, image signing enforced by Kyverno, promotion dev to prod through GitOps.",docs:"06, 08, 01, 10, 11, 13",tools:"Kyverno, ArgoCD ApplicationSets, GitHub environments with approval",dec:"Prod is applied by a gated workflow, one stack per job, after an environment approval.",cost:"Phases 5–6: about 6 runs, €75–100"},
  {n:6,t:"SRE and operations",r:"v0.6",ids:["bk","def"],done:"SLOs, error budgets and burn-rate alerts, runbooks, a k6 load test, one game-day with a postmortem, Azure Backup for AKS, the DR runbook, FinOps dashboards.",docs:"17, 14, 12, 11, 13",tools:"k6, Alertmanager, Azure Backup, Defender for Containers, OpenCost",dec:"Which restore targets are measured and written to the DR results file; regional DR stays documented, not drilled.",cost:"Inside the €75–100 above"}];
 const S=[
  {t:"Plan",w:"Claude Code",c:"--acc-ink",x:"Reads the architecture index and the phase's files, then creates epics, features and stories with acceptance criteria through the Azure DevOps MCP server. Open questions become ADR drafts with options.",g:"The MCP token is scoped to one project; work items are created in batches to stay under the rate limit."},
@@ -576,7 +576,7 @@ const S=[
  {t:"Apply",w:"GitHub Actions · Terragrunt",c:"--mut",x:"The apply workflow runs Terragrunt on the hub runner; the two stacks that create it run on a GitHub-hosted runner, and the persistent layer only from the engineer's machine.",g:"Prod is gated: one stack per job after an environment approval."},
  {t:"Sync",w:"ArgoCD",c:"--mut",x:"The app of apps and per-add-on ApplicationSets bring every cluster to the state in Git. Promotion is the same image digest moving from dev to prod.",g:"Kyverno admits only signed images from ACR."},
  {t:"Verify",w:"Hub runner · Grafana",c:"--mut",x:"Smoke tests run from the hub runner; dashboards and alerts show the change. At the end of a phase, release-please tags the release and a walkthrough is written.",g:"A failing smoke test blocks the next promotion."}];
-const L=["up workflow builds the platform","work through the loop","drift plan","down workflow (fails loudly if anything is left)","evening leftover check","session cost written to docs/cost/sessions.md"];
+const L=["up workflow builds the platform","work through the loop","drift plan","down workflow (fails loudly if anything is left)","leftover check","run cost logged to docs/cost/runs.md"];
 
 const $=s=>document.querySelector(s);
 const eur=v=>v==null?"not priced":"€"+v.toLocaleString("en-GB",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
@@ -590,8 +590,8 @@ const inView=n=>view==="ent"||n.tag==="demo";
 const shown=n=>view==="demo"?n.dc:n.ec;
 
 $("#figs").innerHTML=[
- [eur0(N.reduce((a,n)=>a+(n.dc||0),0)),"Demo per month if left on 24/7"],
- ["€1.27","Demo per hour, Bastion and Defender off"],
+ [String(N.length)+" services","each with rationale and alternatives"],
+ [eur0(N.reduce((a,n)=>a+(n.dc||0),0)),"Demo, 24/7 ceiling if left on"],
  ["≈ "+eur0(N.filter(n=>n.need==="ess").reduce((a,n)=>a+(n.ec||0),0)),"Enterprise essentials per month"],
  ["6 phases","v0.1 to v0.6, each released"]].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
 
@@ -620,7 +620,7 @@ function drawPanel(){
  </div>`;
 }
 function drawTotal(){
- if(view==="demo"){$("#total").innerHTML=`Demo, 24/7: <b>${eur0(sum(n=>n.tag==="demo"))}</b> a month · <b>€1.27</b> an hour with Bastion and Defender off`;return}
+ if(view==="demo"){$("#total").innerHTML=`Demo, 24/7 ceiling: <b>${eur0(sum(n=>n.tag==="demo"))}</b> a month if left on · transient components off outside runs`;return}
  const e=sum(n=>n.need==="ess"),o=sum(n=>n.need==="opt");
  $("#total").innerHTML=`Enterprise, 24/7: essentials <b>≈ ${eur0(e)}</b> + optional <b>≈ ${eur0(o)}</b> a month (DDoS Protection alone €2,642)`;
 }
