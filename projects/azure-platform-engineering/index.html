@@ -597,7 +597,8 @@ $("#figs").innerHTML=[
 
 function drawSvg(){
  let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
- o+=Z.map(z=>`<g><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="4" fill="none" stroke="var(--mut)" stroke-width="1.2"/><text class="zt" x="${z.x+14}" y="${z.y+22}">${z.t}</text>${z.s?`<text class="zs" x="${z.x+14}" y="${z.y+37}">${z.s}</text>`:""}</g>`).join("");
+ const ZP=6;
+ o+=Z.map(z=>`<g><rect x="${z.x+ZP}" y="${z.y+ZP}" width="${z.w-2*ZP}" height="${z.h-2*ZP}" rx="4" fill="none" stroke="var(--mut)" stroke-width="1.2"/><text class="zt" x="${z.x+ZP+10}" y="${z.y+ZP+18}">${z.t}</text>${z.s?`<text class="zs" x="${z.x+ZP+10}" y="${z.y+ZP+33}">${z.s}</text>`:""}</g>`).join("");
  o+=ACT.map(a=>`<g class="act"><rect x="${a.x}" y="${a.y}" width="140" height="44" rx="22" fill="none" stroke="var(--mut)" ${a.ent?'stroke-dasharray="5 4"':""}/><text x="${a.x+70}" y="${a.y+27}" text-anchor="middle">${a.n}</text></g>`).join("");
  o+=AR.map(a=>{const off=a.ids.some(i=>!inView(N.find(n=>n.id===i)));const w=a.l.length*6+12;
   return `<g style="color:var(--mut)" opacity="${off?.25:1}"><path d="${a.d}" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ah)"/>${a.l?`<rect x="${(a.a==="start"?a.lx-4:a.lx-w/2)}" y="${a.ly-11}" width="${w}" height="16" rx="4" fill="var(--paper)"/><text class="al" x="${a.lx}" y="${a.ly+1}" text-anchor="${a.a||"middle"}">${a.l}</text>`:""}</g>`}).join("");
