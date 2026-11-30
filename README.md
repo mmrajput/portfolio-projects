@@ -32,5 +32,18 @@ Sidero Talos Linux Reference Architecture 2025.
 
 ---
 
+### Azure Platform Engineering – AKS on Landing Zone
+`Project 03 · Nov 2026 · Status: In progress`
+
+An enterprise Azure platform in one repo: hub-and-spoke landing zone, private
+AKS with Cilium, Terraform/Terragrunt paved paths, ArgoCD GitOps,
+policy-as-code, signed supply chain and full observability. Enterprise design
+documented; the demo is rebuilt from code each session at €1.27/hr.
+
+→ [Project page](https://mmrajput.github.io/project-portfolio/projects/azure-platform-engineering/)
+· [GitHub repo](https://github.com/mmrajput/azure-platform-engineering)
+
+---
+
 *Mahmood Mubarak Rajput · Platform Engineer · Altdorf, Baden-Württemberg, DE*  
 *linkedin.com/in/mahmood-rajput · mahmoodrajput.cloud@gmail.com*
