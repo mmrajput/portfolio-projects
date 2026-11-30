@@ -165,79 +165,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 
 <section class="band" id="v-gitops" style="padding-top:0">
   <h2 style="margin-top:24px">Two planes, one Git repository</h2>
-  <p class="lede">Terraform owns every Azure resource. ArgoCD owns every Kubernetes resource. The only handoff is the ArgoCD cluster secret that Terraform writes after AKS is reachable; from that point Git drives every cluster state change.</p>
-  <div class="two-col">
-    <div style="background:var(--paper);border:1px solid var(--ink);padding:16px 20px">
-      <h3>Terraform · Terragrunt</h3>
-      <p class="note" style="margin-bottom:14px">Owns Azure; never touches a Kubernetes resource</p>
-      <div class="inner-box">
-        <div class="inner-label">PERSISTENT LAYER — never destroyed</div>
-        <ul class="iac-list">
-          <li>Terraform state · RA-GZRS + versioning + resource delete lock</li>
-          <li>Resource groups per environment</li>
-          <li>Entra ID identities · OIDC federation for GitHub Actions</li>
-          <li>Log Analytics workspace (capped) · budgets</li>
-          <li>Management groups · Azure Policy</li>
-        </ul>
-      </div>
-      <div class="inner-box">
-        <div class="inner-label">PER-SESSION — built on start, destroyed on end</div>
-        <ul class="iac-list">
-          <li>Hub VNet · subnets · NSGs · NAT Gateways</li>
-          <li>Private DNS zones · private endpoints for every PaaS service</li>
-          <li>AKS clusters (management, dev, prod) · node pools</li>
-          <li>PostgreSQL Flexible Server · Key Vault · ACR Premium</li>
-          <li>App Gateway for Containers · Blob storage</li>
-          <li>Hub runner (Container Apps job) · Bastion (by session only)</li>
-          <li style="color:var(--acc-ink);font-weight:600">→ ArgoCD cluster secret written last</li>
-        </ul>
-      </div>
-      <p class="note" style="margin-top:8px">Module versioning: every stack pins a module version. Dependabot opens PRs when upstream changes. Infracost checks every PR for cost drift.</p>
-    </div>
-    <div style="background:var(--paper);border:1px solid var(--ink);padding:16px 20px">
-      <h3>ArgoCD · GitOps</h3>
-      <p class="note" style="margin-bottom:14px">Owns Kubernetes state; reads from Git on every sync</p>
-      <div class="inner-box">
-        <div class="inner-label">APP OF APPS — management cluster</div>
-        <ul class="iac-list">
-          <li>One root Application per cluster (dev, prod)</li>
-          <li>Cluster registered via annotated Kubernetes secret</li>
-          <li>ApplicationSets generate per-cluster app instances</li>
-        </ul>
-      </div>
-      <div class="inner-box">
-        <div class="inner-label">PLATFORM ADD-ONS</div>
-        <ul class="iac-list">
-          <li>Prometheus · Alertmanager · Grafana · Loki · Tempo</li>
-          <li>cert-manager · Secrets Store CSI driver</li>
-          <li>Kyverno (admission control + image verification)</li>
-          <li>Redis (in-cluster, dev and prod) · KEDA</li>
-        </ul>
-      </div>
-      <div class="inner-box">
-        <div class="inner-label">WORKLOAD (Saleor)</div>
-        <ul class="iac-list">
-          <li>API · Worker · Dashboard · Storefront services</li>
-          <li>HPA · PodDisruptionBudgets · resource limits</li>
-          <li>Cilium NetworkPolicies (default-deny per namespace)</li>
-          <li>Promotion = same image digest moved from dev → prod in Git</li>
-        </ul>
-      </div>
-    </div>
+  <p class="lede">Terraform owns every Azure resource. ArgoCD owns every Kubernetes resource. The only handoff is the cluster secret that Terraform writes after AKS is reachable — from that point, Git drives every cluster state change.</p>
+  <div class="svgwrap scroll" style="margin-top:16px">
+    <img src="diagrams/gitops-ownership.svg" alt="Infrastructure ownership: GitHub as source of truth, Terraform for Azure resources, ArgoCD for Kubernetes state, cluster-secret bridge between them" style="display:block;width:100%;min-width:700px;height:auto">
   </div>
-  <div style="margin-top:12px;background:var(--paper);border:1px solid var(--bd);border-left:4px solid var(--acc);padding:14px 18px;font-size:14.5px">
-    <strong>Cluster-secret bridge:</strong> after Terraform creates AKS, it writes a Kubernetes secret into the management cluster labelled with the new cluster's endpoint and environment. ArgoCD's app of apps watches for secrets with that label and registers the cluster automatically — no manual step, no additional tool.
-  </div>
-  <details open style="margin-top:20px">
-    <summary>Bootstrap order and guardrails</summary>
-    <ol class="steps" style="margin-top:16px">
-      <li style="--c:var(--acc-ink)"><h3>Persistent layer</h3><div class="who">Terraform · engineer's machine</div><p>Resource groups, identities, Log Analytics, state backend, Azure Policy, budgets. Runs from the engineer's machine; a GitHub runner cannot reach private data planes yet.</p></li>
-      <li style="--c:var(--acc-ink)"><h3>Hub network and runner</h3><div class="who">Terraform · GitHub-hosted runner</div><p>Hub VNet, private DNS zones, ACR, Key Vault, hub runner as a Container Apps job. Once the runner is up it handles all remaining applies inside the VNet.</p></li>
-      <li style="--c:var(--acc-ink)"><h3>Management cluster + ArgoCD bootstrap</h3><div class="who">Terraform + hub runner</div><p>Management AKS cluster created by Terraform. A one-time bootstrap script installs ArgoCD using Helm. ArgoCD then syncs the app of apps from Git for every subsequent change.</p></li>
-      <li style="--c:var(--acc-ink)"><h3>Workload clusters</h3><div class="who">Terraform + hub runner</div><p>Dev and prod AKS clusters provisioned. ArgoCD cluster secret written last. ArgoCD detects the new secret and immediately syncs platform add-ons and the workload.</p></li>
-      <li style="--c:var(--mut)"><h3>Smoke tests</h3><div class="who">GitHub Actions · hub runner</div><p>Cluster health, ArgoCD sync status, image signature verification, Saleor API readiness, end-to-end HTTP probe through App Gateway. A failing test blocks the next promotion.</p></li>
-    </ol>
-  </details>
+  <p class="note" style="margin-top:10px">Full detail: <span class="mono">docs/architecture/05-iac-terragrunt.md</span> · <span class="mono">08-deployment-workflow.md</span></p>
 </section>
 
 <section class="band" id="v-delivery" style="padding-top:0">
