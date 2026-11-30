@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azure Platform — Flow View (prototype) · Mahmood Mubarak Rajput</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--paper:#1a1a1a;--s2:#141414;--bd:#2a2a2a;--dot:rgba(255,255,255,0.07);--ink:#ffffff;--head:#ffffff;--mut:#888888;--acc:#ff5a1f;--acc-ink:#ff7a40;--dash:#3a3a3a}
+[data-theme="light"]{color-scheme:light;--bg:#f5f5f2;--paper:#ffffff;--s2:#ebebeb;--bd:#e0e0de;--dot:rgba(0,0,0,0.06);--ink:#0d0d0d;--head:#0d0d0d;--mut:#888888;--acc:#e8440a;--acc-ink:#cc3800;--dash:#d0d0cc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;background-image:radial-gradient(circle,var(--dot) 1px,transparent 1px);background-size:24px 24px}
+h1,h2,h3{font-family:"Inter Tight",sans-serif;line-height:1.1;margin:0;color:var(--head);letter-spacing:-.01em}
+h1{font-size:clamp(28px,3.6vw,38px);font-weight:600}
+h2{font-size:22px;font-weight:600;margin:0 0 6px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px);max-width:1320px;margin:0 auto}
+.mono{font-family:"Share Tech Mono",monospace}
+.lede{color:var(--mut);max-width:72ch;margin:12px 0 0}
+.flow-label{font:600 11px "Inter",sans-serif;color:var(--acc-ink);letter-spacing:.1em;margin:28px 0 10px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:0;align-items:stretch;border:1px solid var(--ink);background:var(--paper)}
+.step{padding:14px 16px;border-right:1px solid var(--bd);display:flex;flex-direction:column;gap:6px;min-width:0}
+.step:last-child{border-right:0}
+.step .idx{font:500 12px "Share Tech Mono",monospace;color:var(--acc-ink)}
+.step h3{font-size:15px}
+.step .tech{font:500 12px "Share Tech Mono",monospace;color:var(--mut);word-break:break-word}
+.step p{margin:4px 0 0;font-size:13.5px;color:var(--ink);line-height:1.5}
+.step.edge{border-left:4px solid var(--acc)}
+.step.net{border-left:4px solid var(--ink)}
+.step.app{border-left:4px solid var(--acc)}
+.step.data{border-left:4px solid var(--ink)}
+.step.mut{border-left:4px solid var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--bd);padding:8px 20px;display:flex;align-items:center;justify-content:space-between}
+nav a{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--acc);text-decoration:none;letter-spacing:.04em}
+nav button{background:none;border:1px solid var(--bd);border-radius:2px;padding:5px 9px;cursor:pointer;font-family:"Share Tech Mono",monospace;font-size:14px;color:var(--mut);line-height:1}
+.badge{display:inline-block;font:500 11px "Share Tech Mono",monospace;color:var(--mut);border:1px solid var(--bd);padding:2px 8px;letter-spacing:.06em;margin-left:8px;vertical-align:middle}
+@media (max-width:860px){.flow{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--bd)}.step:last-child{border-bottom:0}}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink);padding:clamp(24px,3.5vw,48px) max(4vw,16px);max-width:1320px;margin:40px auto 0}
+</style>
+</head>
+<body>
+<nav>
+  <a href="./">&#8592; Back to main architecture</a>
+  <button id="themeToggle" aria-label="Switch theme">☀</button>
+</nav>
+
+<header class="band">
+  <h1>Two flows that cross the whole platform<span class="badge">PROTOTYPE · FLOW VIEW</span></h1>
+  <p class="lede">An alternative framing of the same platform. Instead of showing every component at once, two flows tell the story: how a shopper's request reaches the database, and how one engineer's commit reaches production. Every box names the service, the technology, and why that choice matters at this point in the path.</p>
+</header>
+
+<main class="band" style="padding-top:0">
+
+  <div class="flow-label">REQUEST PATH · shopper to database, through private network only</div>
+  <div class="flow">
+    <div class="step edge">
+      <span class="idx">01</span>
+      <h3>Shopper</h3>
+      <div class="tech">HTTPS · browser</div>
+      <p>Public internet. No trust extended past this point.</p>
+    </div>
+    <div class="step edge">
+      <span class="idx">02</span>
+      <h3>Front Door &middot; WAF</h3>
+      <div class="tech">Azure Front Door Premium</div>
+      <p>Global edge, managed WAF rules, TLS termination. Origin locked to App Gateway via Private Link.</p>
+    </div>
+    <div class="step net">
+      <span class="idx">03</span>
+      <h3>App Gateway for Containers</h3>
+      <div class="tech">Gateway API · HTTPRoute</div>
+      <p>Managed L7 ingress into the private spoke. Route rules live in Git, synced by ArgoCD.</p>
+    </div>
+    <div class="step net">
+      <span class="idx">04</span>
+      <h3>Private AKS</h3>
+      <div class="tech">Azure CNI powered by Cilium</div>
+      <p>Private API server. eBPF data plane. Default-deny NetworkPolicy — service traffic is explicit.</p>
+    </div>
+    <div class="step app">
+      <span class="idx">05</span>
+      <h3>Saleor API Pod</h3>
+      <div class="tech">Django · non-root · Cosign-signed image</div>
+      <p>Kyverno admits only signed images from ACR. Workload Identity gives the pod an Azure identity without a secret.</p>
+    </div>
+    <div class="step data">
+      <span class="idx">06</span>
+      <h3>PostgreSQL Flexible</h3>
+      <div class="tech">Private endpoint · Entra authentication</div>
+      <p>Public access denied by policy. PITR + geo-redundant backup in Enterprise. Not reachable from the public internet at any layer.</p>
+    </div>
+  </div>
+  <p class="note">The entire path from App Gateway onward is private — nothing between the WAF and the database crosses a public IP.</p>
+
+  <div class="flow-label">CHANGE PATH · one engineer's commit reaches every cluster</div>
+  <div class="flow">
+    <div class="step mut">
+      <span class="idx">01</span>
+      <h3>Pull request</h3>
+      <div class="tech">GitHub · gh CLI</div>
+      <p>Opened by Claude Code or engineer. Linked to the Boards work item via <span class="mono">Fixes AB#id</span>.</p>
+    </div>
+    <div class="step mut">
+      <span class="idx">02</span>
+      <h3>CI checks</h3>
+      <div class="tech">GitHub Actions · OIDC</div>
+      <p>Format · validate · terraform test · Conftest · Trivy · Infracost. No stored secrets. Actions pinned to SHAs.</p>
+    </div>
+    <div class="step app">
+      <span class="idx">03</span>
+      <h3>Review &amp; merge</h3>
+      <div class="tech">CODEOWNERS · branch protection</div>
+      <p>Human approval required. Claude Code never merges. Merge closes the Boards item automatically.</p>
+    </div>
+    <div class="step net">
+      <span class="idx">04</span>
+      <h3>Terraform apply</h3>
+      <div class="tech">Terragrunt · hub runner</div>
+      <p>Applied from inside the hub VNet where private data planes are reachable. Prod is gated: one stack per job after an environment approval.</p>
+    </div>
+    <div class="step edge">
+      <span class="idx">05</span>
+      <h3>ArgoCD sync</h3>
+      <div class="tech">app-of-apps · ApplicationSets</div>
+      <p>Pulls the new state from Git into every cluster. Kyverno admits only signed images. Promotion is the same digest moving dev to prod.</p>
+    </div>
+    <div class="step edge">
+      <span class="idx">06</span>
+      <h3>Verify</h3>
+      <div class="tech">Hub runner · Grafana · Alertmanager</div>
+      <p>Smoke tests run from inside the network. Dashboards show the change. A failing smoke test blocks the next promotion.</p>
+    </div>
+  </div>
+  <p class="note">Terraform owns every Azure resource; ArgoCD owns every Kubernetes resource. The only handoff is the cluster-secret Terraform writes after AKS is reachable.</p>
+
+</main>
+
+<footer>
+  Prototype · flow-first view of the platform. The authoritative diagram with every service, phase and cost is on the <a href="./" style="color:var(--acc);text-decoration:none">main page</a>.
+</footer>
+
+<script>
+(function(){var h=document.documentElement,s=localStorage.getItem('theme')||'dark';h.dataset.theme=s;})();
+document.addEventListener('DOMContentLoaded',function(){
+  var h=document.documentElement,t=document.getElementById('themeToggle');
+  function u(){t.textContent=h.dataset.theme==='dark'?'☀':'☾';}u();
+  t.addEventListener('click',function(){var n=h.dataset.theme==='dark'?'light':'dark';h.dataset.theme=n;localStorage.setItem('theme',n);u();});
+});
+</script>
+</body>
+</html>
