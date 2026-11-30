@@ -672,7 +672,7 @@ function drawPhase(){
 }
 $("#ph").innerHTML=P.map(p=>`<button data-p="${p.n}" aria-pressed="false">Phase ${p.n}: ${p.t}<small>${p.r}</small></button>`).join("");
 $("#ph").addEventListener("click",e=>{const b=e.target.closest("button");if(b){phase=+b.dataset.p;drawPhase()}});
-$("#pd").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;view="demo";document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="demo"));sel=b.dataset.go;location.hash="architecture";all();requestAnimationFrame(()=>$("#dg").scrollIntoView({block:"start"}))});
+$("#pd").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;view="demo";document.querySelectorAll("[data-v]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="demo"));pf=phase;document.querySelectorAll("[data-pf]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.pf===pf));sel=b.dataset.go;location.hash="architecture";all();requestAnimationFrame(()=>$("#dg").scrollIntoView({block:"start"}))});
 
 function route(){const h=location.hash.slice(1);const tabs=["architecture","gitops","delivery","security","observability","resilience"];const active=tabs.includes(h)?h:"architecture";
  for(const t of tabs){const vs=$("#v-"+t),tb=$("#t-"+t);if(vs)vs.hidden=t!==active;if(tb)tb.setAttribute("aria-selected",t===active)}}
