@@ -36,9 +36,11 @@ Sidero Talos Linux Reference Architecture 2025.
 `Project 03 · Nov 2026 · Status: In progress`
 
 An enterprise Azure platform in one repo: hub-and-spoke landing zone, private
-AKS with Cilium, Terraform/Terragrunt paved paths, ArgoCD GitOps,
-policy-as-code, signed supply chain and full observability. Enterprise design
-documented; the demo is rebuilt from code each session at €1.27/hr.
+AKS with Cilium, Terraform/Terragrunt, ArgoCD GitOps, policy-as-code and
+signed supply chain. 41 components documented across two editions. Base
+Edition: rebuilt on demand at about €13 per 10-hour session. Enterprise
+Edition: €5,260–7,500/mo at NFR-04 load. Design complete; build not yet
+started.
 
 → [Project page](https://mmrajput.github.io/project-portfolio/projects/azure-platform-engineering/)
 · [GitHub repo](https://github.com/mmrajput/azure-platform-engineering)
