@@ -9,11 +9,11 @@
   <meta property="og:type"         content="website">
   <meta property="og:url"          content="https://mmrajput.github.io/project-portfolio/projects/azure-platform-engineering/">
   <meta property="og:title"        content="Azure Platform Engineering: AKS on Landing Zone">
-  <meta property="og:description"  content="A production Kubernetes platform on an Azure landing zone — Terraform/Terragrunt, Cilium, ArgoCD, policy-as-code, signed supply chain. Each service annotated with the reasoning and alternatives behind it.">
+  <meta property="og:description"  content="A production Kubernetes platform on an Azure landing zone. Base Edition (built) and Enterprise Edition (documented): two editions sharing one codebase. Each component annotated with the reasoning, alternatives, and which edition includes it.">
   <meta property="og:image"        content="https://mmrajput.github.io/project-portfolio/preview.png">
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="Azure Platform Engineering: AKS on Landing Zone">
-  <meta name="twitter:description" content="A production Kubernetes platform on an Azure landing zone — Terraform/Terragrunt, Cilium, ArgoCD, policy-as-code, signed supply chain. Each service annotated with the reasoning and alternatives behind it.">
+  <meta name="twitter:description" content="A production Kubernetes platform on an Azure landing zone. Base Edition (built) and Enterprise Edition (documented): two editions sharing one codebase. Each component annotated with the reasoning, alternatives, and which edition includes it.">
   <meta name="twitter:image"       content="https://mmrajput.github.io/project-portfolio/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,7 +150,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
 <header class="band">
   <div class="top"><h1>An enterprise Azure platform, designed and engineered end to end</h1>
 </div>
-  <p class="lede">A production Kubernetes platform on an Azure landing zone — hub-and-spoke network, private AKS with Cilium, Terraform/Terragrunt paved paths, ArgoCD GitOps, policy-as-code, signed supply chain and full observability. Saleor is the reference workload. Each service in the design carries the reason it was chosen, what it replaces, and whether it is essential at scale. The Demo subset is actually built from code to validate the design in practice.</p>
+  <p class="lede">A production Kubernetes platform on an Azure landing zone — hub-and-spoke network, private AKS with Cilium, Terraform/Terragrunt paved paths, ArgoCD GitOps, policy-as-code, signed supply chain and full observability. Saleor is the reference workload. Each service in the design carries the reason it was chosen, what it replaces, and which edition includes it. The Base Edition is built from code to validate the design in practice.</p>
   <div class="figs" id="figs"></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;" aria-label="Technical highlights">
     <span class="hl"><strong>Supply-chain security</strong> · keyless Cosign · SBOM · build provenance · Kyverno admission</span>
@@ -746,9 +746,9 @@ const shown=n=>view==="demo"?n.dc:n.ec;
 
 $("#figs").innerHTML=[
  [String(N.length)+" components","each with rationale and alternatives"],
- [eur0(N.reduce((a,n)=>a+(n.dc||0),0)),"Demo, 24/7 ceiling if left on"],
- ["≈ "+eur0(N.filter(n=>n.need==="ess").reduce((a,n)=>a+(n.ec||0),0)),"Enterprise essentials per month"],
- ["6 phases","v0.1 to v0.6, each released"]].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
+ [eur0(N.reduce((a,n)=>a+(n.dc||0),0)),"Base Edition, 24/7 ceiling if left on"],
+ ["€5,260–7,500/mo","Enterprise Edition, 24/7 at NFR-04 load"],
+ ["6 phases, 7 releases","v0.1a–v0.6, each released"]].map(([b,s])=>`<div class="fg"><b>${b}</b><span>${s}</span></div>`).join("");
 
 function drawSvg(){
  let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>`;
