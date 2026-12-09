@@ -545,33 +545,33 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
     </div>
     <div class="tier-card" style="--c:var(--ink)">
       <b>Tier 1 · Production database</b>
-      <code>RPO: 5 min · RTO: 30 min</code>
-      <p>PostgreSQL Flexible Server: 7-day PITR (Demo), 35-day with geo-redundant backup (Enterprise). Vaulted long-term backup weekly. Restore tested in a game-day each phase.</p>
+      <code>RPO: 5 min · RTO: 30 min (design target)</code>
+      <p>PostgreSQL Flexible Server: 7-day PITR (Base Edition), 35-day with geo-redundant backup (Enterprise Edition). Vaulted long-term backup weekly. Restore tested in a game-day each phase.</p>
     </div>
     <div class="tier-card" style="--c:var(--ink)">
       <b>Tier 2 · Media and uploads</b>
-      <code>RPO: 1 hr · RTO: 1 hr</code>
-      <p>Blob Storage with versioning and soft delete. RA-GZRS with point-in-time restore (Enterprise). On-premises backup copy pulled read-only over VPN, independent of Azure credentials (Enterprise, DORA).</p>
+      <code>RPO: 1 hr · RTO: 1 hr (design target)</code>
+      <p>Blob Storage with versioning and soft delete. RA-GZRS with point-in-time restore (Enterprise Edition). On-premises backup copy pulled read-only over VPN, independent of Azure credentials (Enterprise Edition, DORA).</p>
     </div>
     <div class="tier-card" style="--c:var(--bd)">
       <b>Tier 3 · Kubernetes state</b>
-      <code>RPO: 0 · RTO: 20 min</code>
+      <code>RPO: 0 · RTO: 20 min (design target)</code>
       <p>Clusters are rebuilt from Git. Azure Backup for AKS backs up only stateful namespaces (not the whole cluster). Stateless workloads are redeployed by ArgoCD during a rebuild.</p>
     </div>
   </div>
   <div style="margin-top:24px">
     <h3 style="margin-bottom:14px">Recovery targets by scenario</h3>
     <div class="scroll"><table class="stack">
-      <thead><tr><th>Scenario</th><th class="r">RPO</th><th class="r">RTO</th><th>Method</th><th>Demo / Enterprise</th></tr></thead>
+      <thead><tr><th>Scenario</th><th class="r">RPO</th><th class="r">RTO</th><th>Method</th><th>Base Edition / Enterprise Edition</th></tr></thead>
       <tbody>
-        <tr><td>Demo rebuild (planned)</td><td class="r mono">0</td><td class="r mono">20 min</td><td>terragrunt apply + ArgoCD sync</td><td>Demo</td></tr>
-        <tr><td>Node failure</td><td class="r mono">0</td><td class="r mono">5 min</td><td>Cluster autoscaler replaces node; ArgoCD reschedules</td><td>Demo</td></tr>
-        <tr><td>Pod crash</td><td class="r mono">0</td><td class="r mono">&lt; 1 min</td><td>Kubernetes liveness probe + restart policy</td><td>Demo</td></tr>
-        <tr><td>Data corruption</td><td class="r mono">5 min</td><td class="r mono">30 min</td><td>PostgreSQL point-in-time restore</td><td>Demo</td></tr>
-        <tr><td>Accidental delete (media)</td><td class="r mono">1 hr</td><td class="r mono">1 hr</td><td>Blob versioning / soft delete restore</td><td>Demo</td></tr>
-        <tr><td>Zone failure</td><td class="r mono">0</td><td class="r mono">auto</td><td>3-zone AKS + zone-redundant PostgreSQL</td><td>Enterprise</td></tr>
-        <tr><td>Region failure</td><td class="r mono">1 hr</td><td class="r mono">4 hr</td><td>Geo-restore PostgreSQL; rebuild from code in paired region; Front Door switches origin</td><td>Enterprise</td></tr>
-        <tr><td>Compromised tenant</td><td class="r mono">24 hr</td><td class="r mono">8 hr</td><td>On-premises copy pulled read-only over VPN; independent of Azure credentials</td><td>Enterprise</td></tr>
+        <tr><td>Base Edition rebuild (planned)</td><td class="r mono">0</td><td class="r mono">20 min</td><td>terragrunt apply + ArgoCD sync</td><td>Base Edition</td></tr>
+        <tr><td>Node failure</td><td class="r mono">0</td><td class="r mono">5 min</td><td>Cluster autoscaler replaces node; ArgoCD reschedules</td><td>Base Edition</td></tr>
+        <tr><td>Pod crash</td><td class="r mono">0</td><td class="r mono">&lt; 1 min</td><td>Kubernetes liveness probe + restart policy</td><td>Base Edition</td></tr>
+        <tr><td>Data corruption</td><td class="r mono">5 min</td><td class="r mono">30 min</td><td>PostgreSQL point-in-time restore</td><td>Base Edition</td></tr>
+        <tr><td>Accidental delete (media)</td><td class="r mono">1 hr</td><td class="r mono">1 hr</td><td>Blob versioning / soft delete restore</td><td>Base Edition</td></tr>
+        <tr><td>Zone failure</td><td class="r mono">0</td><td class="r mono">auto</td><td>3-zone AKS + zone-redundant PostgreSQL</td><td>Enterprise Edition</td></tr>
+        <tr><td>Region failure</td><td class="r mono">1 hr</td><td class="r mono">4 hr</td><td>Geo-restore PostgreSQL; rebuild from code in paired region; Front Door switches origin</td><td>Enterprise Edition</td></tr>
+        <tr><td>Compromised tenant</td><td class="r mono">24 hr</td><td class="r mono">8 hr</td><td>On-premises copy pulled read-only over VPN; independent of Azure credentials</td><td>Enterprise Edition</td></tr>
       </tbody>
     </table></div>
   </div>
@@ -591,10 +591,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
         <li>Each phase ends with a game-day: one scenario, one postmortem, actual RTO measured and written to docs/slo/</li>
         <li>Restore tests: PostgreSQL PITR to a throwaway server; Azure Backup restore to a separate namespace; Blob point-in-time restore</li>
         <li>Drift plan: a scheduled Terragrunt plan in CI flags any out-of-band change without applying it</li>
-        <li style="color:var(--mut)">Regional DR (Enterprise): runbook documented; region tested on demand via ADR</li>
+        <li style="color:var(--mut)">Regional DR (Enterprise Edition): runbook documented; region tested on demand via ADR</li>
       </ul>
     </div>
   </div>
+  <p class="note" style="margin-top:12px">RTO/RPO values are design targets from <span class="mono">00-requirements.md</span> NFR-01 and <span class="mono">13-storage-backup-dr.md</span>; measured values will be recorded in <span class="mono">docs/slo/</span> during game-days.</p>
 </section>
 </main>
 

@@ -18,6 +18,8 @@ Subcommands
                                with a static string (D-4 Option C)
       --allow template_labels  permit edition/need label changes inside JS template literals
                                (Demo→Base Edition, Enterprise→Enterprise Edition, etc.)
+      --allow resilience_note  permit the design-target <p class="note"> insertion in the
+                               Resilience section (D-9)
       Also runs `node --check` on each inline <script> block in <after>.
 """
 
@@ -289,6 +291,17 @@ def _check_github_li_insertion(lines):
     return bool(re.match(r'<li\b.*?>.*?</li>$', joined, re.S | re.I))
 
 
+def _check_resilience_note_insertion(lines):
+    """Return True if lines are the approved design-target <p class="note"> for Resilience D-9.
+
+    In the skeleton, text nodes are masked; check structural markers instead:
+    a <p class="note"> with exactly three <span class="mono"> children.
+    """
+    joined = ''.join(lines).strip()
+    return (bool(re.match(r'<p\b[^>]*class="note"[^>]*>.*?</p>$', joined, re.S | re.I))
+            and joined.count('<span class="mono">') == 3)
+
+
 def _extract_scripts(text):
     """Yield inline <script> block content (skips src=... scripts)."""
     for m in re.finditer(r'<script(\b[^>]*)>(.*?)</script>', text, re.S | re.I):
@@ -397,6 +410,8 @@ def cmd_compare(args):
             if 'storefront_node' in allows and _check_storefront_insertion(inserted):
                 ok = True
             if 'github_li' in allows and _check_github_li_insertion(inserted):
+                ok = True
+            if 'resilience_note' in allows and _check_resilience_note_insertion(inserted):
                 ok = True
             if not ok:
                 snippet = ''.join(inserted[:5]).rstrip()
