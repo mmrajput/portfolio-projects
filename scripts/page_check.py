@@ -45,8 +45,8 @@ def _read(path):
 # ---------------------------------------------------------------------------
 
 def _mask_text_nodes(line):
-    """Replace text between > and < with · chars (preserves length)."""
-    return re.sub(r'(?<=>)[^<]+(?=<)', lambda m: '·' * len(m.group()), line)
+    """Replace text between > and < (or > and end-of-line) with · chars."""
+    return re.sub(r'(?<=>)[^<]+(?=<|$)', lambda m: '·' * len(m.group()), line)
 
 
 def _mask_aria_meta(line):
