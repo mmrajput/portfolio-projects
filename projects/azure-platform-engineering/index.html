@@ -422,11 +422,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
       </div>
       <div class="sec-layer" style="--c:var(--ink)">
         <h4>2 · Network</h4>
-        <p>All PaaS services behind private endpoints with public access denied by Azure Policy. NSGs on every subnet with deny-all defaults. Private AKS API server — not reachable from the public internet. Private DNS zones owned by the hub so only VNet-connected clients resolve endpoints. NAT Gateway for outbound (Demo); Azure Firewall with UDR forced tunnelling for regulated egress (Enterprise).</p>
+        <p>All PaaS services behind private endpoints with public access denied by Azure Policy. NSGs on every subnet with deny-all defaults. Private AKS API server — not reachable from the public internet. Private DNS zones owned by the hub so only VNet-connected clients resolve endpoints. NAT Gateway for outbound (Base Edition); Azure Firewall with UDR forced tunnelling for regulated egress (Enterprise Edition).</p>
       </div>
       <div class="sec-layer" style="--c:var(--ink)">
         <h4>3 · Cluster</h4>
-        <p>Azure RBAC on AKS with least-privilege role assignments. Namespaced service accounts; each workload service account is bound to an Azure managed identity via Workload Identity. Node isolation between system and user pools. Secrets never in ConfigMaps or environment variables — Secrets Store CSI syncs them from Key Vault at pod start, with Workload Identity as the credential.</p>
+        <p>Azure RBAC on AKS with least-privilege role assignments. Namespaced service accounts; each workload service account is bound to an Azure managed identity via Workload Identity. Node isolation between system and user pools. Encryption at host enabled on every node pool from creation (ADR 0015, phase 3) — a creation-time-only flag; enabling it later requires rebuilding the node pool. Secrets never in ConfigMaps or environment variables — Secrets Store CSI syncs them from Key Vault at pod start, with Workload Identity as the credential.</p>
       </div>
       <div class="sec-layer" style="--c:var(--acc)">
         <h4>4 · Admission (Kyverno)</h4>
@@ -464,10 +464,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
         <h3 style="margin-bottom:10px">Detection</h3>
         <ul class="iac-list">
           <li>Azure Monitor: cost anomalies, new role assignments, policy non-compliance</li>
-          <li>Defender for Containers: runtime threat detection, image CVE assessment, Kubernetes posture (on-demand in Demo)</li>
+          <li>Defender for Containers: runtime threat detection, image CVE assessment, Kubernetes posture (on-demand in Base Edition)</li>
           <li>Alertmanager: SLO burn-rate alerts, infrastructure alerts routed to on-call</li>
           <li>Kubernetes audit log retained in Log Analytics</li>
-          <li style="color:var(--mut)">Microsoft Sentinel: cross-source correlation — Enterprise only</li>
+          <li style="color:var(--mut)">Microsoft Sentinel: cross-source correlation — Enterprise Edition only</li>
+          <li>GitHub hardening: OIDC federation (no stored secrets), SHA-pinned third-party actions, CODEOWNERS on terraform/ gitops/ policy/ .github/, secret scanning with push protection, Dependabot + Renovate, push ruleset on main (PR required, no force-push).</li>
         </ul>
       </div>
     </div>

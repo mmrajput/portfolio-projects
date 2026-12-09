@@ -347,6 +347,27 @@ def cmd_compare(args):
             b_chunk = before_lines[i1:i2]
             a_chunk = after_lines[j1:j2]
             if len(b_chunk) != len(a_chunk):
+                # Allow one <li> inserted within a replace block alongside other edits.
+                if 'github_li' in allows and len(a_chunk) == len(b_chunk) + 1:
+                    def _line_ok(b, a):
+                        return (_is_masked_only(b, a)
+                                or _check_need_change_line(b, a, allows)
+                                or _check_figures_row_ent(b, a, allows)
+                                or _check_template_labels(b, a, allows)
+                                or ('storefront_node' in allows and _check_stor_ids_addition(b, a)))
+                    for insert_at in range(len(b_chunk) + 1):
+                        if not _check_github_li_insertion(a_chunk[insert_at:insert_at + 1]):
+                            continue
+                        a_rest = a_chunk[:insert_at] + a_chunk[insert_at + 1:]
+                        if all(_line_ok(b, a) for b, a in zip(b_chunk, a_rest)):
+                            break
+                    else:
+                        errors.append(
+                            f'Line-count mismatch (structural) at before:{i1+1}–{i2} '
+                            f'→ after:{j1+1}–{j2} '
+                            f'({len(b_chunk)} → {len(a_chunk)} lines)'
+                        )
+                    continue
                 errors.append(
                     f'Line-count mismatch (structural) at before:{i1+1}–{i2} '
                     f'→ after:{j1+1}–{j2} '
