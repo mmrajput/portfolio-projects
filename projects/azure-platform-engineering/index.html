@@ -506,14 +506,14 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--ink)}
   </div>
   <div style="margin-top:16px;background:var(--paper);border:1px solid var(--bd);border-left:4px solid var(--acc);padding:14px 18px;font-size:14.5px">
     <strong>Management cluster placement:</strong> the observability stack runs on the management cluster, not on the workload clusters. A prod outage does not take dashboards down.
-    <span style="color:var(--mut)"> Azure Managed Grafana (Enterprise) keeps dashboards running even when the management cluster fails, reading the same stores over a managed private endpoint.</span>
+    <span style="color:var(--mut)"> Azure Managed Grafana (Enterprise Edition) keeps dashboards running even when the management cluster fails, reading the same stores over a managed private endpoint.</span>
   </div>
   <div class="two-col" style="margin-top:20px">
     <div style="background:var(--paper);border:1px solid var(--ink);padding:14px 18px">
       <h3 style="font-size:17px;margin-bottom:10px">SLOs and alerting</h3>
       <ul class="iac-list">
-        <li><strong>SLO:</strong> 99.5% request success rate and 300 ms p99 latency for the Saleor API, measured over a rolling 28-day window</li>
-        <li><strong>Error budget:</strong> 3.6 hours per month; burn-rate alerts fire at 2× and 10× the budget burn rate (1-hour and 5-minute windows)</li>
+        <li><strong>SLO (Enterprise Edition, phase 6):</strong> 99.9% availability (NFR-01) and p99 latency &lt;500 ms (Base Edition) · &lt;2 s under NFR-04 load (Enterprise Edition), measured over a rolling 28-day window. No SLO target declared for Base Edition.</li>
+        <li><strong>Error budget:</strong> Burn-rate alerts fire at 2× and 10× (1-hour and 5-minute windows); budget calculated from the 99.9% target (NFR-01).</li>
         <li><strong>Alert routing:</strong> page on high burn rate → Slack on SLO status → runbook linked in every alert body</li>
         <li><strong>k6 load test:</strong> run before each promotion; results written to docs/slo/</li>
         <li><strong>Game-day:</strong> one per phase; scenario and actual RTO measured and logged to docs/slo/</li>
