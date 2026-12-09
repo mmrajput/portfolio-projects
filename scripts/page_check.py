@@ -8,7 +8,7 @@ Subcommands
       two skeletons can be diffed to verify structural stability.
 
   compare <before> <after> [--allow storefront_node] [--allow github_li]
-                           [--allow need_changes]
+                           [--allow need_changes] [--allow template_labels]
       Diff skeletons; exit 1 if any structural change is found.
       --allow storefront_node  permit the N-array storefront insertion (x:960,y:410,w:215)
                                and the matching P[3].ids extension
@@ -16,6 +16,8 @@ Subcommands
       --allow need_changes     permit need:"ess"→need:"opt" for def, fw and fd
       --allow figures_row_ent  permit replacing the computed Enterprise figures-row slot
                                with a static string (D-4 Option C)
+      --allow template_labels  permit edition/need label changes inside JS template literals
+                               (Demo→Base Edition, Enterprise→Enterprise Edition, etc.)
       Also runs `node --check` on each inline <script> block in <after>.
 """
 
@@ -240,6 +242,33 @@ def _check_figures_row_ent(b, a, allows):
     return 'N.filter(n=>n.need' in b and 'N.filter' not in a
 
 
+# Approved label substitutions inside JS template literals (applied to 'b').
+_TEMPLATE_LABEL_SUBS = [
+    ('Enterprise', 'Enterprise Edition'),
+    ('Demo', 'Base Edition'),
+    ('essentials', 'core'),
+    ('optional', 'add-ons'),
+    ('Essential', 'Core'),
+    ('Optional', 'Add-on'),
+]
+
+# Approved text insertions present in 'a' but not 'b' (stripped from 'a' before comparison).
+_TEMPLATE_LABEL_INSERTS = [' (lower bound)']
+
+
+def _check_template_labels(b, a, allows):
+    """Return True if lines differ only by approved edition/need label substitutions."""
+    if 'template_labels' not in allows:
+        return False
+    b_subst = b
+    for old, new in _TEMPLATE_LABEL_SUBS:
+        b_subst = b_subst.replace(old, new)
+    a_stripped = a
+    for text in _TEMPLATE_LABEL_INSERTS:
+        a_stripped = a_stripped.replace(text, '')
+    return _is_masked_only(b_subst, a_stripped)
+
+
 def _check_stor_ids_addition(b, a):
     """Return True if the only difference is adding 'stor' to an ids array."""
     for insert in (',"stor"', '"stor",'):
@@ -330,6 +359,8 @@ def cmd_compare(args):
                 if _check_need_change_line(b, a, allows):
                     continue
                 if _check_figures_row_ent(b, a, allows):
+                    continue
+                if _check_template_labels(b, a, allows):
                     continue
                 if 'storefront_node' in allows and _check_stor_ids_addition(b, a):
                     continue
