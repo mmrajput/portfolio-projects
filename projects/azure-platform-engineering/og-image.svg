@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="dots" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.07)"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0d0d0d"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <!-- Left accent bar -->
+  <rect x="0" y="0" width="6" height="630" fill="#ff5a1f"/>
+
+  <!-- Title -->
+  <text x="72" y="118"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="22" font-weight="600" letter-spacing="2"
+        fill="#ff5a1f">AZURE PLATFORM ENGINEERING</text>
+
+  <!-- Main heading -->
+  <text x="72" y="192"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="58" font-weight="700"
+        fill="#ffffff">AKS on a Landing Zone</text>
+
+  <!-- Subtitle -->
+  <text x="72" y="238"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="24" font-weight="400"
+        fill="#888888">A production Kubernetes platform on an Azure landing zone</text>
+
+  <!-- Status indicator dot -->
+  <circle cx="72" cy="282" r="5" fill="#ff5a1f"/>
+
+  <!-- Status text -->
+  <text x="88" y="288"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="20" fill="#888888">Design complete · build not yet started</text>
+
+  <!-- Tag pill -->
+  <rect x="88" y="308" width="136" height="26" rx="2"
+        fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+  <text x="156" y="326"
+        font-family="DejaVu Sans Mono,Liberation Mono,monospace"
+        font-size="13" fill="#ff7a40" text-anchor="middle">v0.0-design</text>
+
+  <!-- Divider -->
+  <line x1="72" y1="354" x2="1128" y2="354" stroke="#2a2a2a" stroke-width="1"/>
+
+  <!-- Section label -->
+  <text x="72" y="380"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" font-weight="600" letter-spacing="1.5"
+        fill="#444444">PLATFORM LAYERS</text>
+
+  <!-- Layer boxes — 5 boxes: 196px wide, 16px gap, left=72 -->
+  <!-- Box 1: Network -->
+  <rect x="72" y="396" width="196" height="104" rx="2"
+        fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+  <rect x="72" y="396" width="4" height="104" fill="#888888" rx="1"/>
+  <text x="88" y="424"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="17" font-weight="700" fill="#ffffff">Network</text>
+  <text x="88" y="445"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Hub-and-spoke VNet</text>
+  <text x="88" y="462"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Azure Firewall · DNS</text>
+  <text x="88" y="479"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">private endpoints</text>
+
+  <!-- Box 2: AKS -->
+  <rect x="284" y="396" width="196" height="104" rx="2"
+        fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+  <rect x="284" y="396" width="4" height="104" fill="#ff5a1f" rx="1"/>
+  <text x="300" y="424"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="17" font-weight="700" fill="#ffffff">AKS</text>
+  <text x="300" y="445"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Private cluster</text>
+  <text x="300" y="462"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Cilium CNI · Workload</text>
+  <text x="300" y="479"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Identity · KEDA</text>
+
+  <!-- Box 3: GitOps -->
+  <rect x="496" y="396" width="196" height="104" rx="2"
+        fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+  <rect x="496" y="396" width="4" height="104" fill="#ff5a1f" rx="1"/>
+  <text x="512" y="424"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="17" font-weight="700" fill="#ffffff">GitOps</text>
+  <text x="512" y="445"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">ArgoCD app-of-apps</text>
+  <text x="512" y="462"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Terraform · Terragrunt</text>
+  <text x="512" y="479"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">paved paths</text>
+
+  <!-- Box 4: Policy -->
+  <rect x="708" y="396" width="196" height="104" rx="2"
+        fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+  <rect x="708" y="396" width="4" height="104" fill="#888888" rx="1"/>
+  <text x="724" y="424"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="17" font-weight="700" fill="#ffffff">Policy</text>
+  <text x="724" y="445"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Azure Policy · Kyverno</text>
+  <text x="724" y="462"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Cosign · SBOM</text>
+  <text x="724" y="479"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">supply-chain security</text>
+
+  <!-- Box 5: Observability -->
+  <rect x="920" y="396" width="208" height="104" rx="2"
+        fill="#1a1a1a" stroke="#2a2a2a" stroke-width="1"/>
+  <rect x="920" y="396" width="4" height="104" fill="#888888" rx="1"/>
+  <text x="936" y="424"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="17" font-weight="700" fill="#ffffff">Observability</text>
+  <text x="936" y="445"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Prometheus · Loki</text>
+  <text x="936" y="462"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Tempo · Grafana</text>
+  <text x="936" y="479"
+        font-family="DejaVu Sans,Liberation Sans,sans-serif"
+        font-size="13" fill="#888888">Azure Monitor</text>
+
+  <!-- Footer attribution -->
+  <text x="1128" y="606"
+        font-family="DejaVu Sans Mono,Liberation Mono,monospace"
+        font-size="13" fill="#444444" text-anchor="end">mmrajput.github.io/project-portfolio</text>
+</svg>

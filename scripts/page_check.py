@@ -9,6 +9,7 @@ Subcommands
 
   compare <before> <after> [--allow storefront_node] [--allow github_li]
                            [--allow need_changes] [--allow template_labels]
+                           [--allow og_image_meta]
       Diff skeletons; exit 1 if any structural change is found.
       --allow storefront_node  permit the N-array storefront insertion (x:960,y:410,w:215)
                                and the matching P[3].ids extension
@@ -20,6 +21,9 @@ Subcommands
                                (Demo→Base Edition, Enterprise→Enterprise Edition, etc.)
       --allow resilience_note  permit the design-target <p class="note"> insertion in the
                                Resilience section (D-9)
+      --allow og_image_meta    permit the five new OG/Twitter image meta elements:
+                               og:image (URL update), og:image:width, og:image:height,
+                               og:image:alt, twitter:image (URL update), twitter:image:alt
       Also runs `node --check` on each inline <script> block in <after>.
 """
 
@@ -302,6 +306,24 @@ def _check_resilience_note_insertion(lines):
             and joined.count('<span class="mono">') == 3)
 
 
+# Meta element patterns approved by --allow og_image_meta.  These are the new
+# OG/Twitter image tags added to the Azure project page head block.  In the
+# compressed skeleton, multiple tags share one physical line, so the check
+# strips these inline sub-strings from the after-line and then verifies the
+# result matches the before-line via _is_masked_only.
+_OG_IMAGE_META_RE = re.compile(
+    r'·?\s*<meta\s+(?:property="og:image:(?:width|height|alt)"|name="twitter:image:alt")[^>]*>',
+)
+
+
+def _check_og_image_meta(b, a, allows):
+    """Return True if lines differ only by the approved OG/Twitter image meta insertions."""
+    if 'og_image_meta' not in allows:
+        return False
+    a_stripped = _OG_IMAGE_META_RE.sub('', a)
+    return _is_masked_only(b, a_stripped)
+
+
 def _extract_scripts(text):
     """Yield inline <script> block content (skips src=... scripts)."""
     for m in re.finditer(r'<script(\b[^>]*)>(.*?)</script>', text, re.S | re.I):
@@ -397,6 +419,8 @@ def cmd_compare(args):
                 if _check_template_labels(b, a, allows):
                     continue
                 if 'storefront_node' in allows and _check_stor_ids_addition(b, a):
+                    continue
+                if _check_og_image_meta(b, a, allows):
                     continue
                 errors.append(
                     f'Structural change at before line {i1+1+idx}:\n'
