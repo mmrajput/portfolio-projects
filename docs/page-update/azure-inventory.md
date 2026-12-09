@@ -54,7 +54,7 @@ item). JS template strings that produce multiple rendered words count as one ite
 | 1 | `String(N.length)+"…"` → "40 components" | `each with rationale and alternatives` | auto-updates to "41 components" after stor addition | no change | outdated (count) |
 | 2 | `eur0(N.reduce…)` → "€1,179" | `Demo, 24/7 ceiling if left on` | value unchanged (stor dc=0) | `Base Edition, 24/7 ceiling if left on` | outdated (label) |
 | 3 (D-4) | `"≈ "+eur0(N.filter(n=>n.need==="ess").reduce…)` → "≈ €4,891" | `Enterprise essentials per month` | `"€5,260–7,500/mo"` (static string) | `Enterprise Edition, 24/7 at NFR-04 load` | unsupported |
-| 4 | `"6 phases"` | `v0.1 to v0.6, each released` | `"6 phases, 7 releases"` | `v0.1a–v0.6, each released` | outdated |
+| 4 | `"6 phases"` | `v0.1 to v0.6, each released` | `"6 phases"` (unchanged — `.fg b` has `white-space:nowrap`) | `v0.1a–v0.6, 7 releases` | outdated |
 
 Source for slot 4 — `19-delivery-plan.md`:
 > "Each phase is deployed end to end, documented and tagged as a release before the next starts." (line 9)
